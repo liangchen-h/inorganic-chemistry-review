@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>无机化学（第1–11章）核心复习手册</title>
+<style>
+:root{
+  --bg:#f5f3ee;
+  --bg-deep:#eae6dc;
+  --paper:#ffffff;
+  --paper-2:#faf9f6;
+  --ink:#171f26;
+  --ink-soft:#3d4852;
+  --muted:#6d7882;
+  --line:#e2ddd2;
+  --line-strong:#c9c1b2;
+  --navy:#13293d;
+  --navy-2:#204563;
+  --teal:#14635d;
+  --teal-soft:#eaf3f1;
+  --amber:#9c5708;
+  --amber-soft:#fcf4e6;
+  --red:#9e2a2b;
+  --red-soft:#fdf4f4;
+  --shadow:0 6px 22px rgba(19,41,61,.06);
+  --shadow-sm:0 2px 8px rgba(19,41,61,.04);
+  --radius:10px;
+  --sidebar-w:268px;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --math:"Cambria Math","STIX Two Math","Times New Roman",serif;
+}
+html[data-theme="dark"]{
+  --bg:#10151b;
+  --bg-deep:#0b0f14;
+  --paper:#161e26;
+  --paper-2:#1b2530;
+  --ink:#eaf0f5;
+  --ink-soft:#c3cdd6;
+  --muted:#8b99a6;
+  --line:#273441;
+  --line-strong:#3a4b5c;
+  --navy:#dceaf5;
+  --navy-2:#a5c7df;
+  --teal:#56bfb3;
+  --teal-soft:#153433;
+  --amber:#e0a458;
+  --amber-soft:#2c2214;
+  --red:#eb8884;
+  --red-soft:#2a1819;
+  --shadow:0 8px 24px rgba(0,0,0,.3);
+  --shadow-sm:0 2px 8px rgba(0,0,0,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.68;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:rgba(20,99,93,.2)}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select{font-family:inherit}
+
+/* Sidebar */
+.sidebar{
+  position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);
+  background:var(--paper);
+  border-right:1px solid var(--line);
+  padding:20px 14px 16px;
+  overflow-y:auto;
+  z-index:50;
+  display:flex;flex-direction:column;
+}
+.brand{padding:0 6px 14px;border-bottom:1px solid var(--line)}
+.brand-kicker{font-size:10.5px;letter-spacing:.16em;color:var(--teal);font-weight:700;text-transform:uppercase}
+.brand-title{font-family:var(--serif);font-size:21px;line-height:1.3;color:var(--navy);margin:6px 0 3px;font-weight:900}
+.brand-sub{font-size:12px;color:var(--muted);line-height:1.45}
+
+.progress-box{padding:12px 6px;border-bottom:1px solid var(--line)}
+.progress-top{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--muted);margin-bottom:6px}
+.progress-top strong{color:var(--ink);font-size:12.5px;font-variant-numeric:tabular-nums}
+.progress-track{height:5px;border-radius:99px;background:var(--bg-deep);overflow:hidden}
+.progress-fill{height:100%;width:0%;border-radius:99px;background:var(--teal);transition:width .3s ease}
+
+.nav-title{font-size:10.5px;letter-spacing:.12em;color:var(--muted);padding:12px 6px 6px;font-weight:700}
+.chapter-nav{display:flex;flex-direction:column;gap:1px}
+.chapter-nav a{
+  display:flex;align-items:center;gap:8px;padding:6px 6px;border-radius:6px;
+  color:var(--ink-soft);font-size:13px;line-height:1.35;border:1px solid transparent;
+}
+.chapter-nav a:hover{background:var(--paper-2);text-decoration:none}
+.chapter-nav a.active{background:var(--teal-soft);color:var(--teal);font-weight:700}
+.chapter-nav .num{
+  flex:0 0 22px;height:20px;display:grid;place-items:center;border-radius:4px;
+  background:var(--bg);color:var(--muted);font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;
+}
+.chapter-nav a.active .num{background:var(--teal);color:#fff}
+.chapter-nav .nav-text{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chapter-check{accent-color:var(--teal);width:13.5px;height:13.5px;flex:0 0 auto;cursor:pointer}
+
+.quick-nav{padding:10px 6px 8px;border-top:1px solid var(--line);margin-top:8px;display:grid;gap:3px}
+.quick-nav a{font-size:12px;color:var(--muted);padding:3px 0}
+.quick-nav a:hover{color:var(--teal)}
+.sidebar-foot{margin-top:auto;padding:12px 6px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted)}
+.link-btn{background:none;border:none;padding:0;color:var(--muted);font-size:11.5px;cursor:pointer}
+.link-btn:hover{color:var(--red);text-decoration:underline}
+
+/* Mobile topbar */
+.topbar{
+  display:none;position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:9px 14px;
+  align-items:center;justify-content:space-between;gap:10px;
+}
+html[data-theme="dark"] .topbar{background:rgba(22,30,38,.94)}
+.topbar-title{font-family:var(--serif);font-weight:800;color:var(--navy);font-size:15px;white-space:nowrap}
+.topbar-actions{display:flex;align-items:center;gap:6px}
+
+/* Main container */
+.main{margin-left:var(--sidebar-w);padding:0 0 64px}
+.wrap{max-width:980px;margin:0 auto;padding:0 32px}
+
+/* Masthead / Hero */
+.hero{
+  padding:34px 0 22px;
+  border-bottom:2px solid var(--navy);
+}
+.hero-kicker{
+  font-size:11.5px;letter-spacing:.14em;color:var(--teal);font-weight:700;
+  margin-bottom:8px;text-transform:uppercase;
+}
+.hero h1{
+  font-family:var(--serif);font-size:clamp(28px,3.8vw,40px);line-height:1.18;
+  letter-spacing:-.015em;margin:0 0 8px;color:var(--navy);font-weight:900;
+}
+.hero-sub{
+  font-size:14px;color:var(--ink-soft);margin:0 0 16px;
+}
+.hero-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{
+  border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);
+  padding:7px 13px;border-radius:6px;font-size:12.5px;font-weight:600;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;transition:background .15s ease,border-color .15s ease;
+}
+.btn:hover{border-color:var(--navy);background:var(--paper-2);text-decoration:none}
+.btn-primary{background:var(--navy);border-color:var(--navy);color:#fff}
+html[data-theme="dark"] .btn-primary{color:#10151b}
+.btn-primary:hover{background:var(--navy-2);border-color:var(--navy-2)}
+.btn-ghost{background:transparent}
+
+.search-wrap{
+  position:relative;display:flex;align-items:center;min-width:220px;flex:0 1 295px;
+}
+.search-input{
+  width:100%;padding:7px 46px 7px 11px;border-radius:6px;
+  border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);
+  font-size:12.5px;outline:none;
+}
+.search-input:focus{border-color:var(--teal)}
+.search-meta{
+  position:absolute;right:8px;display:flex;align-items:center;gap:6px;
+  font-size:11px;color:var(--muted);pointer-events:none;
+}
+.search-clear{
+  display:none;pointer-events:auto;background:none;border:none;color:var(--muted);
+  cursor:pointer;font-size:13px;padding:0 2px;line-height:1;
+}
+.search-clear.show{display:inline-block}
+mark.hl{background:rgba(20,99,93,.18);color:inherit;padding:0 2px;border-radius:2px}
+
+/* Intro / Map */
+.intro{padding-top:20px}
+.convention-bar{
+  background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--teal);
+  padding:10px 14px;border-radius:4px;font-size:13px;color:var(--ink-soft);margin-bottom:16px;
+}
+.convention-bar b{color:var(--navy)}
+.map-panel{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 18px;box-shadow:var(--shadow-sm);
+}
+.map-head{
+  display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;
+  padding-bottom:8px;border-bottom:1px solid var(--line);
+}
+.map-head h2{font-family:var(--serif);font-size:16px;margin:0;color:var(--navy);font-weight:800}
+.map-head span{font-size:12px;color:var(--muted)}
+.map-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.map-card{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:6px;padding:10px 11px;
+}
+.map-card b{display:block;font-size:12px;color:var(--teal);margin-bottom:4px;letter-spacing:.04em}
+.map-card span{display:block;font-size:12px;line-height:1.55;color:var(--ink-soft)}
+.map-card .chain{color:var(--navy);font-weight:600;margin-bottom:3px}
+
+/* Chapters */
+.chapter{
+  margin-top:24px;background:var(--paper);border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px 26px 22px;box-shadow:var(--shadow-sm);
+  scroll-margin-top:20px;
+}
+.chapter.hidden-by-search{display:none}
+.chapter-head{
+  display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;
+  padding-bottom:14px;border-bottom:1.5px solid var(--navy);margin-bottom:16px;
+}
+.chapter-num{
+  width:46px;height:46px;border-radius:6px;background:var(--navy);color:#fff;
+  display:grid;place-items:center;font-family:var(--serif);font-size:22px;font-weight:900;
+  font-variant-numeric:tabular-nums;
+}
+html[data-theme="dark"] .chapter-num{color:#10151b}
+.chapter-kicker{font-size:10.5px;letter-spacing:.14em;color:var(--teal);font-weight:700;text-transform:uppercase}
+.chapter h2{font-family:var(--serif);font-size:24px;line-height:1.25;margin:1px 0 3px;color:var(--navy);font-weight:900}
+.chapter-lead{margin:0;color:var(--ink-soft);font-size:13.5px;line-height:1.55}
+
+.subhead{
+  display:flex;align-items:center;gap:8px;margin:18px 0 8px;
+  font-family:var(--serif);font-size:16.5px;color:var(--navy);font-weight:800;
+  border-bottom:1px solid var(--line);padding-bottom:4px;
+}
+.subhead::before{content:"";width:3px;height:14px;background:var(--teal);display:block}
+.subhead .hint{font-family:var(--sans);font-size:11.5px;font-weight:500;color:var(--muted);margin-left:auto}
+.subhead[id]{scroll-margin-top:70px}
+
+p{margin:0 0 8px}
+ul,ol{margin:0 0 10px;padding-left:1.3em}
+li{margin:3px 0}
+li::marker{color:var(--teal)}
+
+.key-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.key-card{background:var(--paper-2);border:1px solid var(--line);border-radius:6px;padding:9px 10px}
+.key-card .k{display:block;font-size:11.5px;color:var(--teal);font-weight:700;margin-bottom:2px}
+.key-card p{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-soft)}
+.key-card b{color:var(--ink)}
+
+/* Tables: clean editorial style */
+.formula-table,.mini-table{
+  width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:13.2px;
+  border-top:1.5px solid var(--navy);border-bottom:1.5px solid var(--navy);
+  background:var(--paper);
+}
+.formula-table th,.mini-table th{
+  background:var(--paper-2);color:var(--navy);text-align:left;
+  padding:7px 10px;font-size:12px;font-weight:800;border-bottom:1px solid var(--line-strong);
+}
+.formula-table td,.mini-table td{
+  padding:7px 10px;border-top:1px solid var(--line);vertical-align:top;line-height:1.55;
+}
+.formula-table tbody tr:nth-child(even) td,.mini-table tbody tr:nth-child(even) td{
+  background:rgba(0,0,0,.012);
+}
+html[data-theme="dark"] .formula-table tbody tr:nth-child(even) td,
+html[data-theme="dark"] .mini-table tbody tr:nth-child(even) td{
+  background:rgba(255,255,255,.018);
+}
+.formula-table td:first-child{width:32%;font-weight:600;color:var(--navy)}
+.formula{font-family:var(--math);font-size:1.03em;color:var(--navy)}
+.formula-table td:last-child{color:var(--ink-soft)}
+.table-note{font-size:12.5px;color:var(--muted);margin:-6px 0 10px}
+
+.callout{
+  background:var(--teal-soft);border-left:3px solid var(--teal);
+  padding:9px 12px;border-radius:4px;margin:8px 0 12px;font-size:13px;color:var(--ink);
+}
+.callout b{color:var(--teal)}
+.callout.amber{background:var(--amber-soft);border-left-color:var(--amber)}
+.callout.amber b{color:var(--amber)}
+
+/* Steps */
+.steps{counter-reset:step;list-style:none;padding:0;margin:8px 0 10px;display:grid;gap:6px}
+.steps li{
+  counter-increment:step;position:relative;padding:8px 12px 8px 38px;
+  background:var(--paper-2);border:1px solid var(--line);border-radius:6px;
+  font-size:13.2px;line-height:1.55;
+}
+.steps li::before{
+  content:counter(step);position:absolute;left:10px;top:9px;width:19px;height:19px;
+  border-radius:4px;background:var(--navy);color:#fff;font-size:11px;font-weight:800;
+  display:grid;place-items:center;
+}
+html[data-theme="dark"] .steps li::before{color:#10151b}
+
+/* Pitfalls: restrained left accent, no loud pink blocks */
+.pitfalls{list-style:none;padding:0;margin:8px 0 10px;display:grid;gap:5px}
+.pitfalls li{
+  position:relative;padding:7px 11px 7px 32px;
+  background:var(--red-soft);border:1px solid var(--line);border-left:3px solid var(--red);
+  border-radius:4px;font-size:13px;line-height:1.55;
+}
+.pitfalls li::before{
+  content:"×";position:absolute;left:10px;top:7px;
+  color:var(--red);font-weight:900;font-size:14px;line-height:1.4;
+}
+
+/* Quizzes: block layout inside summary prevents sub/sup flex splitting! */
+details.quiz{
+  margin:7px 0;border:1px solid var(--line);border-radius:6px;background:var(--paper-2);overflow:hidden;
+}
+details.quiz summary{
+  display:block;position:relative;cursor:pointer;
+  padding:8px 12px 8px 42px;font-size:13.5px;font-weight:600;color:var(--ink);
+  list-style:none;line-height:1.55;
+}
+details.quiz summary::-webkit-details-marker{display:none}
+details.quiz summary::before{
+  content:"测";position:absolute;left:11px;top:9px;width:21px;height:21px;
+  border-radius:4px;background:var(--teal);color:#fff;font-size:11px;
+  display:grid;place-items:center;font-weight:800;
+}
+details.quiz[open] summary{border-bottom:1px solid var(--line);background:var(--teal-soft)}
+details.quiz .answer{
+  padding:9px 12px 10px 42px;font-size:13.2px;line-height:1.62;color:var(--ink-soft);
+  background:var(--paper);
+}
+details.quiz .answer b{color:var(--teal)}
+
+.mobile-toc{display:none}
+.footer{padding:26px 0 0;color:var(--muted);font-size:12px;text-align:center;line-height:1.65}
+.to-top{
+  position:fixed;right:18px;bottom:18px;width:36px;height:36px;border-radius:6px;
+  border:1px solid var(--line-strong);background:var(--paper);color:var(--navy);
+  display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-sm);z-index:80;font-size:16px;
+}
+.to-top:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+@media (max-width:1100px){
+  :root{--sidebar-w:240px}
+  .wrap{padding:0 22px}
+  .key-grid,.map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .sidebar{display:none}
+  .topbar{display:flex}
+  .main{margin-left:0}
+  .wrap{padding:0 14px}
+  .hero{padding:22px 0 18px}
+  .map-grid,.key-grid{grid-template-columns:1fr}
+  .chapter{padding:18px 15px 16px}
+  .chapter h2{font-size:21px}
+  .mobile-toc{display:block;margin-top:14px}
+  .mobile-toc select{
+    width:100%;padding:9px 11px;border-radius:6px;border:1px solid var(--line-strong);
+    background:var(--paper);color:var(--ink);font-size:13px;
+  }
+  .search-wrap{flex:1 1 100%;max-width:none}
+}
+@media (max-width:560px){
+  .formula-table,.formula-table tbody,.formula-table tr,.formula-table td{display:block;width:100%}
+  .formula-table thead{display:none}
+  .formula-table tr{border-top:1px solid var(--line);padding:6px 0}
+  .formula-table td{border:none;padding:2px 8px}
+  .formula-table td:first-child{width:auto}
+}
+
+/* Print / PDF: high-density academic handout */
+@media print{
+  @page{size:A4;margin:10mm 11mm 11mm}
+  body{background:#fff;color:#111;font-size:9pt;line-height:1.46}
+  .sidebar,.topbar,.to-top,.hero-bar,.no-print,.mobile-toc{display:none!important}
+  .main{margin-left:0;padding:0}
+  .wrap{max-width:none;padding:0}
+  .hero{padding:0 0 4mm;border-bottom:1.5pt solid #13293d;margin-bottom:3mm}
+  .hero h1{font-size:21pt;margin:0 0 2mm}
+  .hero-sub{font-size:9pt;margin:0}
+  .intro{padding-top:0}
+  .convention-bar{background:#f7f7f7;border:0.5pt solid #bbb;border-left:2.5pt solid #14635d;padding:5pt 8pt;margin-bottom:3mm;font-size:8.5pt}
+  .map-panel{box-shadow:none;border:0.5pt solid #bbb;padding:6pt 8pt;border-radius:0;margin-bottom:3mm}
+  .map-head{margin-bottom:5pt;padding-bottom:3pt}
+  .map-head h2{font-size:10.5pt}
+  .map-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5pt}
+  .map-card{background:#fff;border:0.5pt solid #ccc;padding:4pt 6pt;border-radius:0}
+  .map-card b,.map-card span{font-size:7.8pt;line-height:1.38}
+
+  .chapter{
+    display:block!important;
+    margin:4mm 0 0;padding:0 0 2mm;border:none;border-radius:0;box-shadow:none;
+    break-inside:auto;
+  }
+  .chapter-head{
+    padding:4pt 0 4pt;border-bottom:1.2pt solid #13293d;margin-bottom:6pt;
+    gap:8pt;break-after:avoid;page-break-after:avoid;
+  }
+  .chapter-num{
+    width:28pt;height:28pt;font-size:13pt;border-radius:3pt;
+    background:#13293d!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .chapter-kicker{font-size:7.5pt}
+  .chapter h2{font-size:13.5pt;margin:0 0 1pt}
+  .chapter-lead{font-size:8.5pt}
+
+  .subhead{
+    margin:7pt 0 4pt;font-size:10pt;padding-bottom:2pt;border-bottom:0.5pt solid #ccc;
+    break-after:avoid;page-break-after:avoid;
+  }
+  .subhead::before{height:9pt;width:2.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .subhead .hint{font-size:7.5pt}
+
+  .key-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4pt;margin:4pt 0;break-inside:avoid}
+  .key-card{background:#fafafa;border:0.5pt solid #ccc;padding:4pt 6pt;border-radius:0}
+  .key-card .k{font-size:8pt}
+  .key-card p{font-size:7.8pt;line-height:1.38}
+
+  ul,ol{margin:0 0 5pt;padding-left:14pt}
+  li{margin:1.5pt 0}
+
+  .formula-table,.mini-table{
+    margin:4pt 0 6pt;font-size:8.3pt;border-top:1pt solid #13293d;border-bottom:1pt solid #13293d;
+  }
+  .formula-table thead,.mini-table thead{display:table-header-group}
+  .formula-table tr,.mini-table tr{break-inside:avoid;page-break-inside:avoid}
+  .formula-table th,.mini-table th{
+    background:#f0f2f5!important;color:#13293d!important;
+    padding:3.5pt 6pt;font-size:8pt;border-bottom:0.75pt solid #13293d;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .formula-table td,.mini-table td{padding:3.5pt 6pt;border-top:0.4pt solid #ddd;line-height:1.4}
+
+  .callout{
+    background:#f4f8f7!important;border:0.5pt solid #c8dad6;border-left:2.5pt solid #14635d;
+    padding:4.5pt 7pt;margin:4pt 0 6pt;font-size:8.2pt;border-radius:0;break-inside:avoid;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .callout.amber{background:#fdf8ee!important;border-color:#e5d2ad;border-left-color:#9c5708}
+
+  .steps{gap:3pt;margin:4pt 0 5pt}
+  .steps li{
+    padding:4pt 7pt 4pt 24pt;font-size:8.3pt;line-height:1.42;border:0.5pt solid #d2d2d2;
+    background:#fafafa;border-radius:0;break-inside:avoid;
+  }
+  .steps li::before{
+    left:6pt;top:4.5pt;width:13pt;height:13pt;font-size:7.5pt;
+    background:#13293d!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+
+  .pitfalls{gap:3pt;margin:4pt 0 5pt}
+  .pitfalls li{
+    padding:3.5pt 7pt 3.5pt 19pt;font-size:8.2pt;line-height:1.4;
+    background:#fdf6f6!important;border:0.5pt solid #e2c8c8;border-left:2pt solid #9e2a2b;
+    border-radius:0;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .pitfalls li::before{left:6pt;top:3.5pt;font-size:9pt}
+
+  details.quiz{margin:3pt 0;border:0.5pt solid #ccc;border-radius:0;break-inside:avoid;page-break-inside:avoid}
+  details.quiz summary{padding:3.5pt 7pt 3.5pt 25pt;font-size:8.3pt;background:#f7f9fa!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  details.quiz summary::before{
+    content:"问";left:6pt;top:4pt;width:13pt;height:13pt;font-size:7.5pt;
+    background:#14635d!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  details.quiz .answer{display:block;padding:3.5pt 7pt 4pt 25pt;font-size:8.1pt;line-height:1.4}
+  #appendix{page-break-before:always}
+  #appendix .formula-table td,#appendix .mini-table td{padding:3pt 5.5pt;line-height:1.36}
+  .footer{padding:6pt 0 0;font-size:7.5pt;color:#666}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-title">无机化学 · 第1–11章</div>
+  <div class="topbar-actions">
+    <button class="btn btn-ghost" id="topThemeBtn" type="button" title="切换深浅色">◐</button>
+    <button class="btn btn-ghost" id="topPrintBtn" type="button" title="打印">打印</button>
+  </div>
+</div>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-kicker">Inorganic Chemistry · 3rd Ed.</div>
+    <div class="brand-title">无机化学核心手册</div>
+    <div class="brand-sub">科学出版社（第三版）· 第 1–11 章</div>
+  </div>
+  <div class="progress-box">
+    <div class="progress-top"><span>复习进度</span><strong id="progressText">0 / 11</strong></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+  <div class="nav-title">章节目录</div>
+  <nav class="chapter-nav" id="chapterNav">
+    <a href="#ch1"><span class="num">01</span><span class="nav-text">原子结构</span><input class="chapter-check" type="checkbox" data-chapter="1" aria-label="标记第1章完成"></a>
+    <a href="#ch2"><span class="num">02</span><span class="nav-text">分子结构</span><input class="chapter-check" type="checkbox" data-chapter="2" aria-label="标记第2章完成"></a>
+    <a href="#ch3"><span class="num">03</span><span class="nav-text">固体结构</span><input class="chapter-check" type="checkbox" data-chapter="3" aria-label="标记第3章完成"></a>
+    <a href="#ch4"><span class="num">04</span><span class="nav-text">配位化学基础</span><input class="chapter-check" type="checkbox" data-chapter="4" aria-label="标记第4章完成"></a>
+    <a href="#ch5"><span class="num">05</span><span class="nav-text">气体</span><input class="chapter-check" type="checkbox" data-chapter="5" aria-label="标记第5章完成"></a>
+    <a href="#ch6"><span class="num">06</span><span class="nav-text">化学热力学基础</span><input class="chapter-check" type="checkbox" data-chapter="6" aria-label="标记第6章完成"></a>
+    <a href="#ch7"><span class="num">07</span><span class="nav-text">化学动力学基础</span><input class="chapter-check" type="checkbox" data-chapter="7" aria-label="标记第7章完成"></a>
+    <a href="#ch8"><span class="num">08</span><span class="nav-text">化学平衡原理</span><input class="chapter-check" type="checkbox" data-chapter="8" aria-label="标记第8章完成"></a>
+    <a href="#ch9"><span class="num">09</span><span class="nav-text">酸碱平衡与配位平衡</span><input class="chapter-check" type="checkbox" data-chapter="9" aria-label="标记第9章完成"></a>
+    <a href="#ch10"><span class="num">10</span><span class="nav-text">沉淀溶解平衡</span><input class="chapter-check" type="checkbox" data-chapter="10" aria-label="标记第10章完成"></a>
+    <a href="#ch11"><span class="num">11</span><span class="nav-text">电化学基础</span><input class="chapter-check" type="checkbox" data-chapter="11" aria-label="标记第11章完成"></a>
+  </nav>
+  <div class="quick-nav">
+    <a href="#formula-sheet">→ 公式速查总表</a>
+    <a href="#pitfall-sheet">→ 考前速核清单</a>
+    <a href="#self-test">→ 跨章综合自测</a>
+  </div>
+  <div class="sidebar-foot">
+    <span>进度存本机</span>
+    <button class="link-btn" id="resetBtn" type="button">重置进度</button>
+  </div>
+</aside>
+
+<main class="main">
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-kicker">科学出版社《无机化学（第三版）》· 第 1–11 章</div>
+      <h1>无机化学核心复习手册</h1>
+      <p class="hero-sub">核心脉络、定量公式、解题程序、易错辨析与自测题。</p>
+      <div class="hero-bar no-print">
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#ch1">第 1 章</a>
+          <button class="btn" id="randomQuizBtn" type="button">随机抽题</button>
+          <button class="btn btn-ghost" id="toggleAnswersBtn" type="button" data-answers="closed">展开全部答案</button>
+          <button class="btn btn-ghost" id="printBtn" type="button">打印 / 存 PDF</button>
+          <button class="btn btn-ghost" id="themeBtn" type="button">切换深色</button>
+        </div>
+        <div class="search-wrap">
+          <input class="search-input" id="searchInput" type="search" placeholder="筛选章节或公式（如 Nernst）" aria-label="筛选内容">
+          <div class="search-meta">
+            <span id="searchCount"></span>
+            <button class="search-clear" id="clearSearchBtn" type="button" title="清空">×</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="intro" id="how-to">
+  <div class="convention-bar">
+    <b>全书统一约定：</b>热力学采用 IUPAC 规定 <span class="formula">ΔU = Q + W</span>（系统吸热 <span class="formula">Q &gt; 0</span>，环境对系统做功 <span class="formula">W &gt; 0</span>，膨胀对外做功 <span class="formula">W &lt; 0</span>）；电极电势均为<b>还原电势</b>；标准态为指定温度下 <span class="formula">p° = 100 kPa</span>、<span class="formula">c° = 1 mol·L⁻¹</span>，纯固/液活度为 1。
+  </div>
+
+  <div class="map-panel">
+    <div class="map-head">
+      <h2>知识主线总览</h2>
+      <span>第 1–11 章逻辑关联</span>
+    </div>
+    <div class="map-grid">
+      <div class="map-card">
+        <b>结构与成键（1–4 章）</b>
+        <span class="chain">原子 → 分子 → 晶体 → 配合物</span>
+        <span>核外排布与轨道杂化决定几何构型、磁性及物理性质。</span>
+      </div>
+      <div class="map-card">
+        <b>变化方向与速率（5–7 章）</b>
+        <span class="chain">气体 → 热力学 → 动力学</span>
+        <span>ΔH/ΔG 判方向与限度；速率方程与 E<sub>a</sub> 管快慢与机理。</span>
+      </div>
+      <div class="map-card">
+        <b>四大平衡体系（8–10 章）</b>
+        <span class="chain">气相平衡 → 酸碱/配位 → 沉淀</span>
+        <span>均由 Q 与 K 判向；差异仅在于质子转移、配体竞争或溶度积约束。</span>
+      </div>
+      <div class="map-card">
+        <b>电子转移与定量主线（11 章）</b>
+        <span class="chain">ΔG° = −RT ln K° = −nFE°</span>
+        <span>将热力学自由能、平衡常数与可测电势直接互通。</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="mobile-toc">
+    <label for="mobileChapterSelect" style="font-size:12px;color:var(--muted);display:block;margin-bottom:5px">快速跳章</label>
+    <select id="mobileChapterSelect">
+      <option value="#ch1">01 · 原子结构</option>
+      <option value="#ch2">02 · 分子结构</option>
+      <option value="#ch3">03 · 固体结构</option>
+      <option value="#ch4">04 · 配位化学基础</option>
+      <option value="#ch5">05 · 气体</option>
+      <option value="#ch6">06 · 化学热力学基础</option>
+      <option value="#ch7">07 · 化学动力学基础</option>
+      <option value="#ch8">08 · 化学平衡原理</option>
+      <option value="#ch9">09 · 酸碱平衡与配位平衡</option>
+      <option value="#ch10">10 · 沉淀溶解平衡</option>
+      <option value="#ch11">11 · 电化学基础</option>
+      <option value="#formula-sheet">附录 · 公式速查总表</option>
+      <option value="#pitfall-sheet">附录 · 考前速核清单</option>
+      <option value="#self-test">附录 · 跨章综合自测</option>
+    </select>
+  </div>
+</section>
+
+<section class="chapter" id="ch1">
+  <div class="chapter-head">
+    <div class="chapter-num">01</div>
+    <div>
+      <div class="chapter-kicker">CHAPTER 01</div>
+      <h2>原子结构</h2>
+      <p class="chapter-lead">核外电子排布规律及其对原子半径、电离能、电负性等周期性质的控制。</p>
+    </div>
+  </div>
+
+  <div class="subhead">01 核心脉络</div>
+  <div class="key-grid">
+    <div class="key-card"><span class="k">微观描述</span><p>波粒二象性 → 不确定原理 → <b>波函数 ψ 与概率密度 |ψ|²</b>。</p></div>
+    <div class="key-card"><span class="k">四个量子数</span><p><b>n、l、m、m<sub>s</sub></b> 唯一确定电子的能层、形状、取向与自旋。</p></div>
+    <div class="key-card"><span class="k">多电子能级</span><p><b>屏蔽 + 钻穿</b>导致能级分裂；填充近似按 <b>n + l</b> 规则。</p></div>
+    <div class="key-card"><span class="k">元素周期律</span><p>价层排布决定半径、I₁、E<sub>ea</sub>、χ 趋势与全/半满反常。</p></div>
+  </div>
+
+  <div class="subhead">02 核心结论与公式</div>
+  <ul>
+    <li><b>原子组成与核外描述：</b>中性原子中 Z = 质子数 = 核外电子数，质量数 A = Z + N；ψ 可正可负，|ψ|² 恒非负（电子云是 |ψ|² 的空间分布图像）。</li>
+    <li><b>排布三原则：</b>能量最低原理、泡利不相容原理（同原子无四量子数全同电子）、洪特规则（简并轨道先分占且自旋平行）；半满（d⁵/p³）、全满（d¹⁰/s²）、全空能量更低。</li>
+    <li><b>能级组填充 vs 电离顺序：</b>能级组顺序 <span class="formula">1s | 2s 2p | 3s 3p | 4s 3d 4p | 5s 4d 5p | 6s 4f 5d 6p</span>。先填 4s 再填 3d；但 3d 填入电子后 <span class="formula">E(3d) &lt; E(4s)</span>，故过渡金属成离子时<b>先失最外层 ns</b>。</li>
+  </ul>
+
+  <table class="formula-table">
+    <thead><tr><th>项目 / 公式</th><th>取值与说明</th><th>常考示例 / 反常</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="formula">λ = h/(mv)</span>；<span class="formula">Δx·Δp ≥ h/(4π)</span></td>
+        <td>德布罗意波长与不确定原理（<span class="formula">h = 6.626×10⁻³⁴ J·s</span>）；微观粒子无经典固定轨道。</td>
+        <td>质量、速度越小，波动性越显著。</td>
+      </tr>
+      <tr>
+        <td>氢原子能级 <span class="formula">E<sub>n</sub> = −13.6 Z²/n² eV</span></td>
+        <td>仅与主量子数 <span class="formula">n</span> 有关（<span class="formula">1 eV = 1.602×10⁻¹⁹ J</span>）；<span class="formula">−2.179×10⁻¹⁸ Z²/n² J</span>。</td>
+        <td>跃迁能量 <span class="formula">ΔE = hν = hc/λ</span>。</td>
+      </tr>
+      <tr>
+        <td>量子数与容量</td>
+        <td><span class="formula">n=1,2,…</span>；<span class="formula">l=0…n−1</span>；<span class="formula">m=−l…+l</span>；<span class="formula">m<sub>s</sub>=±1/2</span>。<br>亚层轨道 <span class="formula">2l+1</span>，最多电子 <span class="formula">2(2l+1)</span>；能层最多 <span class="formula">2n²</span>。</td>
+        <td>s: 1 轨/2e；p: 3/6；d: 5/10；f: 7/14。</td>
+      </tr>
+      <tr>
+        <td>屏蔽与钻穿 <span class="formula">Z* = Z − σ</span></td>
+        <td>同能层钻穿能力 <span class="formula">ns &gt; np &gt; nd &gt; nf</span>，故 <span class="formula">E(ns) &lt; E(np) &lt; E(nd) &lt; E(nf)</span>。</td>
+        <td>外层受内层屏蔽大，有效核电荷 Z* 减小。</td>
+      </tr>
+      <tr>
+        <td>典型电子排布</td>
+        <td>过渡金属先失 4s；半满/全满特例优先。</td>
+        <td>Cr: <span class="formula">[Ar]3d⁵4s¹</span>；Cu: <span class="formula">[Ar]3d¹⁰4s¹</span>；Fe²⁺: <span class="formula">[Ar]3d⁶</span>；Fe³⁺: <span class="formula">[Ar]3d⁵</span>；Cu²⁺: <span class="formula">[Ar]3d⁹</span>。</td>
+      </tr>
+      <tr>
+        <td>周期律总趋势</td>
+        <td>同周期（左→右）：半径减小，I₁、E<sub>ea</sub>、χ 总体增大。<br>同主族（上→下）：半径增大，I₁、χ 总体减小。</td>
+        <td>镧系收缩使第 6 周期同族半径接近第 5 周期；I₁ 反常：<span class="formula">Be&gt;B, N&gt;O, Mg&gt;Al, P&gt;S</span>；F 电负性最大（约 4.0）；E<sub>ea</sub> 第二周期低于第三周期同族（如 Cl &gt; F）。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="subhead">03 解题程序</div>
+  <ol class="steps">
+    <li><b>写排布：</b>中性原子按能级组填充并核查 Cr/Cu 等半满、全满特例；阳离子先写中性原子排布，再按能量顺序剥离：过渡金属先失最外层 <span class="formula">ns</span>，主族同层先失 <span class="formula">np</span> 再失 <span class="formula">ns</span>。</li>
+    <li><b>判量子数：</b>先核对 <span class="formula">l ≤ n−1</span>、<span class="formula">|m| ≤ l</span>、<span class="formula">m<sub>s</sub>=±1/2</span> 合法性，再套用 <span class="formula">2(2l+1)</span> 或 <span class="formula">2n²</span>。</li>
+    <li><b>比性质：</b>先定同周期/同主族，再排查全满/半满/镧系收缩反常，用“核电荷 Z* 变化 + 半径 + 电子亚层稳定性”三要素作答。</li>
+  </ol>
+
+  <div class="subhead">04 易错辨析 &amp; 自测</div>
+  <ul class="pitfalls">
+    <li><b>把 4s 失电子顺序写反：</b>填充先 4s 后 3d，但电离形成离子时必先失 4s（故 Fe²⁺ 为 3d⁶，Cu²⁺ 为 3d⁹）。</li>
+    <li><b>混淆 ψ 与 |ψ|²：</b>电子云黑点密度代表概率密度 |ψ|² 大小，不代表电子数目或运动轨迹。</li>
+    <li><b>电离能反常只写“更稳定”：</b>须落到具体亚层——Be(2s² 全满) 高于 B(2s²2p¹)，N(2p³ 半满) 高于 O(2p⁴)。</li>
+    <li><b>混淆电负性与电子亲和能：</b>电负性 χ 是分子中成键原子吸引电子能力；E<sub>ea</sub> 是气态孤立原子得电子的能量变化。</li>
+    <li><b>跨键型比原子半径：</b>共价半径、金属半径与范德华半径定义不同，须同类型比较。</li>
+  </ul>
+
+  <details class="quiz"><summary>写出 Cr、Cu²⁺、Fe³⁺ 的核外电子排布式，并说明为何 Fe³⁺ 比 Fe²⁺ 更稳定。</summary><div class="answer"><b>答案：</b>Cr: [Ar]3d⁵4s¹；Cu²⁺: [Ar]3d⁹；Fe³⁺: [Ar]3d⁵。Fe 失电子先失 4s²，再失 1 个 3d 电子得到半满 3d⁵ 构型（交换能大、对称性高），因此 Fe³⁺ 较 Fe²⁺(3d⁶) 更稳定。</div></details>
+  <details class="quiz"><summary>比较 Cl 与 F 的第一电离能 I₁ 及第一电子亲和能放热量大小。</summary><div class="answer"><b>答案：</b>I₁：F &gt; Cl（F 半径更小，最外层电子受核吸引更强）；第一电子亲和能放热量：Cl &gt; F（F 的 2p 轨道体积过小、电子云密度极高，新增电子排斥强，导致放能反而略低于 Cl）。</div></details>
+  <details class="quiz"><summary>下列量子数组合 (n, l, m, m<sub>s</sub>) 哪组不合法：(3, 2, −2, +1/2)、(2, 2, 0, −1/2)、(4, 1, 0, +1/2)？并计算 n=4 能层最多容纳电子数。</summary><div class="answer"><b>答案：</b>(2, 2, 0, −1/2) 不合法，因 n=2 时 l 最大只能取 n−1=1。n=4 能层最多容纳 2×4² = 32 个电子。</div></details>
+</section>
+
+<section class="chapter" id="ch2">
+  <div class="chapter-head">
+    <div class="chapter-num">02</div>
+    <div>
+      <div class="chapter-kicker">CHAPTER 02</div>
+      <h2>分子结构</h2>
+      <p class="chapter-lead">共价键成键理论、VSEPR 与杂化轨道构型、分子极性及分子轨道（MO）磁性。</p>
+    </div>
+  </div>
+
+  <div class="subhead">01 核心脉络</div>
+  <div class="key-grid">
+    <div class="key-card"><span class="k">价键理论 (VB)</span><p>自旋相反电子配对 + 轨道最大重叠；<b>σ 头碰头，π 肩并肩</b>。</p></div>
+    <div class="key-card"><span class="k">VSEPR 与杂化</span><p>算价层电子域 → 定空间构型与杂化；<b>孤对压缩键角</b>。</p></div>
+    <div class="key-card"><span class="k">分子轨道 (MO)</span><p>原子轨道线性组合；算<b>键级</b>判稳定性，看未成对电子定<b>磁性</b>。</p></div>
+    <div class="key-card"><span class="k">离域 π 键</span><p>多原子平行 p 轨道共轭 <span class="formula">Π<sub>m</sub><sup>n</sup></span>，键长平均化、稳定性提高。</p></div>
+  </div>
+
+  <div class="subhead">02 核心结论与公式</div>
+  <ul>
+    <li><b>共价键特征与类型：</b>具<b>饱和性</b>与<b>方向性</b>。单键 = σ（可自由旋转）；双键 = σ + π；三键 = σ + 2π（π 键不能旋转）。同种元素键级越大、键能越大、键长越短；不同元素间键能不可单凭键级比较。</li>
+    <li><b>分子极性：</b>取决于键极性与空间对称性。存在极性键但高度对称时偶极矩 <span class="formula">μ = 0</span>（如 CO₂、BF₃、CH₄、SF₆、XeF₄）。</li>
+    <li><b>VSEPR 排斥顺序：</b>孤对–孤对 &gt; 孤对–成键 &gt; 成键–成键；电子域计算：<span class="formula">VP = (中心原子价电子数 + 单键配体数 − 正电荷 + 负电荷)/2</span>（端基 O、S 按 0 计），多重键只占 1 个电子域；奇电子物种如 NO₂ 的 VP=2.5，按 3 域 AX₂E 处理。</li>
+    <li><b>离域 π 键 <span class="formula">Π<sub>m</sub><sup>n</sup></span>：</b>m 个共面原子平行 p 轨道提供 n 个电子离域。常见：苯 <span class="formula">Π<sub>6</sub><sup>6</sup></span>、CO₃²⁻ / NO₃⁻ <span class="formula">Π<sub>4</sub><sup>6</sup></span>、SO₂ / O₃ <span class="formula">Π<sub>3</sub><sup>4</sup></span>。</li>
+  </ul>
+
+  <table class="formula-table">
+    <thead><tr><th>电子域 / 杂化</th><th>类型 AX<sub>m</sub>E<sub>n</sub></th><th>电子域构型 → 分子构型</th><th>键角 / 代表物</th></tr></thead>
+    <tbody>
+      <tr><td>2 · <span class="formula">sp</span></td><td>AX₂</td><td>直线 → 直线</td><td>180° · BeCl₂、CO₂、C₂H₂</td></tr>
+      <tr><td rowspan="2">3 · <span class="formula">sp²</span></td><td>AX₃</td><td>平面三角 → 平面三角</td><td>120° · BF₃、CO₃²⁻、NO₃⁻</td></tr>
+      <tr><td>AX₂E</td><td>平面三角 → V 形</td><td>&lt;120° · SO₂、O₃、SnCl₂</td></tr>
+      <tr><td rowspan="3">4 · <span class="formula">sp³</span></td><td>AX₄</td><td>四面体 → 四面体</td><td>109.5° · CH₄、NH₄⁺、SO₄²⁻</td></tr>
+      <tr><td>AX₃E</td><td>四面体 → 三角锥</td><td>NH₃≈107°、NF₃≈102°、SO₃²⁻≈106°</td></tr>
+      <tr><td>AX₂E₂</td><td>四面体 → V 形</td><td>H₂O≈104.5°、OF₂≈103°</td></tr>
+      <tr><td rowspan="4">5 · <span class="formula">sp³d</span></td><td>AX₅</td><td>三角双锥 → 三角双锥</td><td>90°/120° · PCl₅</td></tr>
+      <tr><td>AX₄E</td><td>三角双锥 → 跷跷板形</td><td>SF₄（孤对占赤道位）</td></tr>
+      <tr><td>AX₃E₂</td><td>三角双锥 → T 形</td><td>ClF₃、BrF₃</td></tr>
+      <tr><td>AX₂E₃</td><td>三角双锥 → 直线</td><td>180° · XeF₂、I₃⁻</td></tr>
+      <tr><td rowspan="3">6 · <span class="formula">sp³d²</span></td><td>AX₆</td><td>八面体 → 八面体</td><td>90° · SF₆、PF₆⁻</td></tr>
+      <tr><td>AX₅E</td><td>八面体 → 四方锥</td><td>BrF₅、IF₅</td></tr>
+      <tr><td>AX₄E₂</td><td>八面体 → 平面正方形</td><td>90° · XeF₄、ICl₄⁻</td></tr>
+    </tbody>
+  </table>
+
+  <table class="formula-table">
+    <thead><tr><th>双原子 MO 顺序与物种</th><th>价电子分子轨道排布</th><th>键级 <span class="formula">(N<sub>b</sub>−N<sub>a</sub>)/2</span> / 磁性</th></tr></thead>
+    <tbody>
+      <tr><td>B₂（s–p 混杂，<span class="formula">π<sub>2p</sub> &lt; σ<sub>2p</sub></span>）</td><td><span class="formula">(σ<sub>2s</sub>)²(σ*<sub>2s</sub>)²(π<sub>2p</sub>)²</span></td><td>1 · 2 个未成对，顺磁</td></tr>
+      <tr><td>C₂（<span class="formula">π<sub>2p</sub> &lt; σ<sub>2p</sub></span>）</td><td><span class="formula">(σ<sub>2s</sub>)²(σ*<sub>2s</sub>)²(π<sub>2p</sub>)⁴</span></td><td>2 · 抗磁（无 σ 键）</td></tr>
+      <tr><td>N₂（<span class="formula">π<sub>2p</sub> &lt; σ<sub>2p</sub></span>）</td><td><span class="formula">(σ<sub>2s</sub>)²(σ*<sub>2s</sub>)²(π<sub>2p</sub>)⁴(σ<sub>2p</sub>)²</span></td><td>3 · 抗磁</td></tr>
+      <tr><td>O₂（无混杂，<span class="formula">σ<sub>2p</sub> &lt; π<sub>2p</sub></span>）</td><td><span class="formula">(σ<sub>2s</sub>)²(σ*<sub>2s</sub>)²(σ<sub>2p</sub>)²(π<sub>2p</sub>)⁴(π*<sub>2p</sub>)²</span></td><td>2 · 2 个未成对，顺磁</td></tr>
+      <tr><td>O₂⁺ / O₂⁻ / NO</td><td>π* 分别占 1 / 3 / 1 个电子</td><td>2.5 / 1.5 / 2.5 · 均顺磁</td></tr>
+      <tr><td>F₂（<span class="formula">σ<sub>2p</sub> &lt; π<sub>2p</sub></span>）</td><td><span class="formula">(σ<sub>2s</sub>)²(σ*<sub>2s</sub>)²(σ<sub>2p</sub>)²(π<sub>2p</sub>)⁴(π*<sub>2p</sub>)⁴</span></td><td>1 · 抗磁</td></tr>
+    </tbody>
+  </table>
+
+  <div class="subhead">03 解题程序</div>
+  <ol class="steps">
+    <li><b>算电子域：</b>由中心原子价电子与配位原子数算 VP，分出成键域 m 与孤对域 n（<span class="formula">AX<sub>m</sub>E<sub>n</sub></span>）。</li>
+    <li><b>定构型与杂化：</b>按 <span class="formula">m+n</span> 定电子域构型及杂化方式（2/3/4/5/6 → sp/sp²/sp³/sp³d/sp³d²），再忽略孤对读分子构型。</li>
+    <li><b>判极性：</b>几何高度对称（直线 AX₂/AX₂E₃、平面三角 AX₃、正四面体 AX₄、平面四方 AX₄E₂、八面体 AX₆）时极性键互相抵消，分子非极性。</li>
+    <li><b>MO 排布：</b>先分清 B₂/C₂/N₂ 与 O₂/F₂ 的 π<sub>2p</sub>/σ<sub>2p</sub> 次序，再按洪特规则填入并算键级。</li>
+  </ol>
+
+  <div class="subhead">04 易错辨析 &amp; 自测</div>
+  <ul class="pitfalls">
+    <li><b>混淆电子域构型与分子构型：</b>H₂O 电子域为四面体，分子构型为 V 形；XeF₄ 电子域为八面体，分子为平面正方形。</li>
+    <li><b>忽略孤对电子占杂化轨道：</b>NH₃、H₂O 的孤对电子均占据 sp³ 杂化轨道，且排斥大于成键对，导致键角依次压缩为 109.5° &gt; 107° &gt; 104.5°。</li>
+    <li><b>用简单 VB 判 O₂ 磁性：</b>VB 给出抗磁错误结论；MO 中两电子分占简并 π*<sub>2p</sub> 轨道且自旋平行，呈顺磁性。</li>
+    <li><b>B₂/C₂/N₂ 与 O₂ 能级次序套反：</b>若将 N₂ 错排成 σ<sub>2p</sub> 在前，虽不改总键级，但 N₂⁺ 的最高占据轨道以及 N₂²⁺ 等离子的磁性判断会出错。</li>
+    <li><b>认为有极性键即为极性分子：</b>BF₃、CO₂、XeF₄ 含强极性键，但对称抵消，偶极矩 μ = 0。</li>
+  </ul>
+
+  <details class="quiz"><summary>判断 ICl₄⁻、SO₃²⁻、SF₄、NO₂⁺ 的 AX<sub>m</sub>E<sub>n</sub> 型别、分子构型、中心杂化及极性。</summary><div class="answer"><b>答案：</b>ICl₄⁻：AX₄E₂，平面正方形，sp³d²，非极性；SO₃²⁻：AX₃E，三角锥，sp³，极性；SF₄：AX₄E，跷跷板形，sp³d，极性；NO₂⁺：AX₂，直线形，sp，非极性。</div></details>
+  <details class="quiz"><summary>用 MO 理论排出 O₂、O₂⁺、O₂⁻ 的键长由短到长顺序，并说明磁性。</summary><div class="answer"><b>答案：</b>三者均遵循 σ<sub>2p</sub> &lt; π<sub>2p</sub>。键级：O₂⁺ = 2.5（1 个 π* 电子）&gt; O₂ = 2.0（2 个）&gt; O₂⁻ = 1.5（3 个）。键级越大键越短，故键长：O₂⁺ &lt; O₂ &lt; O₂⁻；三者均有未成对电子，均为顺磁性。</div></details>
+  <details class="quiz"><summary>说明 CO₃²⁻ 中的大 π 键符号及其成键原子与电子数来源。</summary><div class="answer"><b>答案：</b>CO₃²⁻ 为平面三角形（C 为 sp² 杂化），C 与 3 个 O 各出 1 条垂直于分子平面的 p 轨道（共 4 原子）；C 剩余 1 个 p 电子（或按中性+电荷计：4+3×6+2=24 个价电子，扣除 3 个 σ 键 6e 及 3 个 O 上 6 对面内孤对 12e，余 6e），形成离域大 π 键 Π<sub>4</sub><sup>6</sup>。</div></details>
+</section>
+
+<section class="chapter" id="ch3">
+  <div class="chapter-head">
+    <div class="chapter-num">03</div>
+    <div>
+      <div class="chapter-kicker">CHAPTER 03</div>
+      <h2>固体结构</h2>
+      <p class="chapter-lead">微粒堆积、晶胞分摊与密度计算、晶格能、离子极化及四类晶体性质对比。</p>
+    </div>
+  </div>
+
+  <div class="subhead">01 核心脉络</div>
+  <div class="key-grid">
+    <div class="key-card"><span class="k">晶体分类</span><p>晶体长程有序、固定熔点、各向异性；非晶体仅短程有序。</p></div>
+    <div class="key-card"><span class="k">晶胞与堆积</span><p>分摊法数微粒（1/8、1/4、1/2、1），计算空间利用率与密度 ρ。</p></div>
+    <div class="key-card"><span class="k">离子晶体</span><p>半径比定配位数；<b>电荷/半径定晶格能</b>；Fajans 极化增共价性。</p></div>
+    <div class="key-card"><span class="k">分子间力与晶体</span><p>范德华力 + 氢键；微粒与作用力决定熔点、硬度与导电性。</p></div>
+  </div>
+
+  <div class="subhead">02 核心结论与公式</div>
+  <ul>
+    <li><b>准晶体与金属键：</b>准晶体有长程有序但无平移周期性（可具五次对称）。金属靠自由电子“电子海”形成无方向性的金属键，能带理论统一解释导体、半导体与绝缘体。</li>
+    <li><b>离子键与晶格能：</b>阴阳离子间静电作用无方向性、无饱和性。同结构型下，离子电荷越高、核间距越小，晶格能越大（电荷影响通常大于半径）。</li>
+    <li><b>离子极化（Fajans 规则）：</b>阳离子电荷高、半径小、18e 或 18+2e 构型（Ag⁺、Cu⁺、Pb²⁺）极化力强；阴离子半径大、负电荷高（I⁻ &gt; Br⁻ &gt; Cl⁻ &gt; F⁻）变形性大。极化增强共价成分 → 熔点降、溶解度降、颜色加深（如 AgCl 熔点低于 NaCl，AlCl₃/BeCl₂ 显共价性）。</li>
+    <li><b>分子间力与氢键：</b>取向力（极性–极性）、诱导力（极性–易极化）、色散力（普遍存在，分子量/极化率越大越强）。氢键 X–H···Y（X、Y 为 F/O/N）具方向性与饱和性，导致 HF/H₂O/NH₃ 沸点反常升高、冰密度小于水。</li>
+  </ul>
+
+  <table class="formula-table">
+    <thead><tr><th>晶胞 / 构型</th><th>化学式单位 Z</th><th>配位数 (CN) / 空间利用率</th><th>密度与换算关键</th></tr></thead>
+    <tbody>
+      <tr><td>简单立方 (SC)</td><td>1</td><td>CN 6 · 52.4%</td><td rowspan="5">密度公式：<span class="formula">ρ = Z·M / (N<sub>A</sub>·V)</span><br>立方晶胞 <span class="formula">V = a³</span><br>换算：<span class="formula">1 pm = 10⁻¹⁰ cm</span>；<span class="formula">N<sub>A</sub> = 6.022×10²³ mol⁻¹</span></td></tr>
+      <tr><td>体心立方 (BCC)</td><td>2</td><td>CN 8 · 68.0%</td></tr>
+      <tr><td>面心立方 (FCC) / HCP</td><td>FCC 4 / HCP 6</td><td>CN 12 · 74.0%</td></tr>
+      <tr><td>金刚石</td><td>8</td><td>CN 4 · 34%</td></tr>
+      <tr><td>NaCl / CsCl / ZnS / CaF₂</td><td>4 / 1 / 4 / 4</td><td>NaCl 6:6 · CsCl 8:8 · ZnS 4:4 · CaF₂ 8:4</td></tr>
+    </tbody>
+  </table>
+  <p class="table-note">离子半径比 r₊/r₋ 近似判据：0.225–0.414 → CN=4（ZnS）；0.414–0.732 → CN=6（NaCl）；0.732–1.000 → CN=8（CsCl）。</p>
+
+  <table class="mini-table">
+    <thead><tr><th>晶体类型</th><th>构成微粒</th><th>作用力</th><th>熔点 / 导电性</th><th>典型实例</th></tr></thead>
+    <tbody>
+      <tr><td>离子晶体</td><td>阴、阳离子</td><td>离子键</td><td>高、硬脆；熔融/水溶液导电</td><td>NaCl、CsCl、MgO</td></tr>
+      <tr><td>分子晶体</td><td>分子</td><td>范德华力 / 氢键</td><td>低、软；不导电、易升华</td><td>干冰、I₂、冰、大多数有机物</td></tr>
+      <tr><td>原子晶体</td><td>原子</td><td>共价键</td><td>极高、极硬；一般不导电（Si、Ge 为半导体）</td><td>金刚石、Si、SiO₂、SiC</td></tr>
+      <tr><td>金属晶体</td><td>金属阳离子 + 自由电子</td><td>金属键</td><td>范围广；固态/熔融导电导热</td><td>Cu、Fe、Al、Na</td></tr>
+    </tbody>
+  </table>
+  <p class="table-note">石墨为混合型晶体：层内共价键 + 离域 π 键（导电），层间范德华力（质软易滑），高熔点。</p>
+
+  <div class="subhead">03 解题程序</div>
+  <ol class="steps">
+    <li><b>数晶胞：</b>按顶点 1/8、棱 1/4、面心 1/2、体内 1 分别统计阴阳离子数，约简得化学式并确定化学式单位数 Z。</li>
+    <li><b>算密度：</b>先将晶胞参数 <span class="formula">a</span>（pm）乘 <span class="formula">10⁻¹⁰</span> 换算为 cm，再代 <span class="formula">ρ = Z·M/(N<sub>A</sub>·a³)</span>。</li>
+    <li><b>比晶格能/熔点：</b>先辨晶体类型（通常原子晶体熔点最高、分子晶体最低；离子/金属需结合具体键强比较）；离子晶体比晶格能先看电荷、再看半径与结构型；分子晶体比熔沸点先看有无氢键，再比分子量（色散力）与极性。</li>
+  </ol>
+
+  <div class="subhead">04 易错辨析 &amp; 自测</div>
+  <ul class="pitfalls">
+    <li><b>把分子晶体熔化归因于共价键断裂：</b>I₂、干冰熔化仅克服分子间作用力，故熔沸点远低于金刚石。</li>
+    <li><b>忽略电荷直接用半径比晶格能：</b>MgO（2+, 2−）晶格能远高于 NaCl（1+, 1−），电荷乘积为主因。</li>
+    <li><b>把氢键当作共价键：</b>氢键属分子间/分子内强相互作用，强度介于范德华力与共价键之间。</li>
+    <li><b>将石墨归为纯原子晶体：</b>石墨兼有共价键、离域 π 键与层间范德华力，属混合型晶体。</li>
+    <li><b>计算密度漏写化学式单位数 Z 或错换 pm：</b>算 NaCl 密度时 Z=4（不是 8），1 pm = 10⁻¹⁰ cm（不是 10⁻⁹）。</li>
+  </ul>
+
+  <details class="quiz"><summary>NaCl 和 CsCl 均为离子晶体，为何 NaCl 熔点（801 ℃）高于 CsCl（645 ℃）？</summary><div class="answer"><b>答案：</b>两者配位构型不同（NaCl 6:6，CsCl 8:8），但均属 AB 型一价盐；Na⁺ 半径明显小于 Cs⁺，导致 NaCl 核间距更短、静电吸引更强、晶格能更大，故熔点更高。</div></details>
+  <details class="quiz"><summary>解释为何同族氢化物中 H₂O 沸点远高于 H₂S，而卤素单质中 I₂ 沸点高于 Cl₂。</summary><div class="answer"><b>答案：</b>H₂O 分子间存在强氢键，H₂S 无氢键，故 H₂O 沸点异常升高；I₂ 与 Cl₂ 均为非极性分子，只靠色散力，I₂ 分子量及电子云变形性远大于 Cl₂，色散力强故沸点高。</div></details>
+  <details class="quiz"><summary>Ag 为面心立方晶胞，晶胞边长 a = 409 pm，M = 107.9 g·mol⁻¹，求 Ag 密度。</summary><div class="answer"><b>答案：</b>FCC 中 Z = 4；a = 4.09×10⁻⁸ cm，V = a³ ≈ 6.84×10⁻²³ cm³；ρ = (4×107.9)/(6.022×10²³×6.84×10⁻²³) ≈ 10.5 g·cm⁻³。</div></details>
+</section>
+
+<section class="chapter" id="ch4">
+  <div class="chapter-head">
+    <div class="chapter-num">04</div>
+    <div>
+      <div class="chapter-kicker">CHAPTER 04</div>
+      <h2>配位化学基础</h2>
+      <p class="chapter-lead">配合物组成与命名、异构体、晶体场分裂（Δ 与 CFSE）、高低自旋磁性及螯合稳定性。</p>
+    </div>
+  </div>
+
+  <div class="subhead">01 核心脉络</div>
+  <div class="key-grid">
+    <div class="key-card"><span class="k">组成与命名</span><p>内界/外界、<b>配位原子数 = 配位数</b>；配离子电荷反推中心氧化态。</p></div>
+    <div class="key-card"><span class="k">构型与异构</span><p>CN=2/4/6 对应直线/四面体或平面正方/八面体；结构异构 + 立体异构。</p></div>
+    <div class="key-card"><span class="k">晶体场理论</span><p>d 轨道分裂；<b>Δ 与成对能 P 竞争</b>定 d⁴–d⁷ 高/低自旋与磁矩 μ。</p></div>
+    <div class="key-card"><span class="k">稳定与显色</span><p><b>K<sub>f</sub></b>（热力学）vs 配体交换速率（动力学）；螯合效应与 d–d 跃迁。</p></div>
+  </div>
+
+  <div class="subhead">02 核心结论与公式</div>
+  <ul>
+    <li><b>配位数与命名：</b>配位数是直接成键的<b>配位原子数</b>（en 双齿、EDTA 六齿）。命名先看外界：简单阴离子作外界时阴离子在前（如三氯化六氨合钴(III)），简单阳离子作外界时配阴离子在前（如六氰合铁(II)酸钾）；内界配体按“先阴离子后中性、同类先简后繁”排序，最后写中心原子（罗马数字氧化态）。</li>
+    <li><b>异构类型：</b>电离、水合、键合（如 NO₂⁻/ONO⁻）、配位异构；几何（顺反）与旋光异构。</li>
+    <li><b>内轨型 vs 外轨型（VB）：</b>八面体中，(n−1)d 参与杂化为内轨型 d²sp³（通常低自旋）；nd 参与为外轨型 sp³d²（通常高自旋）。磁矩 <span class="formula">μ = √[n(n+2)] BM</span>（n=1…5 时约 1.73、2.83、3.87、4.90、5.92 BM）。</li>
+    <li><b>显色机理：</b>d–d 跃迁吸收可见光呈互补色；Δ 越大吸收波长越短（蓝移）。d⁰/d¹⁰ 通常无色，但 MnO₄⁻(d⁰) 因电荷迁移呈深紫色。</li>
+    <li><b>热力学 vs 动力学稳定：</b>螯合剂形成 5–6 元环显著增大生成常数 <span class="formula">β<sub>n</sub> = K₁K₂…K<sub>n</sub></span>（熵驱动）。<span class="formula">K<sub>f</sub></span> 大表示热力学稳定，与配体交换快慢（如 [Co(NH₃)₆]³⁺ 动力学惰性）无关。</li>
+  </ul>
+
+  <table class="formula-table">
+    <thead><tr><th>晶体场对比项目</th><th>八面体场 (O<sub>h</sub>)</th><th>四面体场 (T<sub>d</sub>)</th></tr></thead>
+    <tbody>
+      <tr><td>d 轨道分裂能级</td><td>t₂g（d<sub>xy</sub>, d<sub>xz</sub>, d<sub>yz</sub>）低；e<sub>g</sub>（d<sub>x²−y²</sub>, d<sub>z²</sub>）高</td><td>e 低；t₂ 高</td></tr>
+      <tr><td>分裂能 Δ</td><td><span class="formula">Δ<sub>o</sub> = 10Dq</span></td><td><span class="formula">Δ<sub>t</sub> ≈ (4/9)Δ<sub>o</sub></span>（通常高自旋）</td></tr>
+      <tr><td>CFSE（相对球形场）</td><td><span class="formula">(−0.4 n<sub>t2g</sub> + 0.6 n<sub>eg</sub>)Δ<sub>o</sub></span></td><td><span class="formula">(−0.6 n<sub>e</sub> + 0.4 n<sub>t2</sub>)Δ<sub>t</sub></span></td></tr>
+      <tr><td>光谱化学序列（弱→强）</td><td colspan="2">I⁻ &lt; Br⁻ &lt; Cl⁻ &lt; F⁻ &lt; OH⁻ &lt; H₂O &lt; NH₃ &lt; en &lt; NO₂⁻ &lt; CN⁻ &lt; CO（中心电荷高、半径小，Δ 增大）</td></tr>
+    </tbody>
+  </table>
+
+  <table class="mini-table">
+    <thead><tr><th>代表物</th><th>命名与构型</th><th>d 电子 / 场强 / 排布</th><th>未成对电子 / 磁性</th></tr></thead>
+    <tbody>
+      <tr><td><span class="formula">[Fe(H₂O)₆]²⁺</span></td><td>六水合铁(II)离子 · 八面体</td><td>d⁶ · 弱场 Δ&lt;P · t₂g⁴e<sub>g</sub>²</td><td>4 / ≈4.90 BM · 顺磁</td></tr>
+      <tr><td><span class="formula">[Fe(CN)₆]⁴⁻</span></td><td>六氰合铁(II)酸根 · 八面体</td><td>d⁶ · 强场 Δ&gt;P · t₂g⁶</td><td>0 / 0 · 抗磁</td></tr>
+      <tr><td><span class="formula">[FeF₆]³⁻</span></td><td>六氟合铁(III)酸根 · 八面体</td><td>d⁵ · 弱场 Δ&lt;P · t₂g³e<sub>g</sub>²</td><td>5 / ≈5.92 BM · 顺磁</td></tr>
+      <tr><td><span class="formula">[Fe(CN)₆]³⁻</span></td><td>六氰合铁(III)酸根 · 八面体</td><td>d⁵ · 强场 Δ&gt;P · t₂g⁵</td><td>1 / ≈1.73 BM · 顺磁</td></tr>
+      <tr><td><span class="formula">[Cu(NH₃)₄]SO₄</span></td><td>硫酸四氨合铜(II) · 平面正方</td><td>d⁹ · CN=4</td><td>1 / ≈1.73 BM · 顺磁</td></tr>
+      <tr><td><span class="formula">[Pt(NH₃)₂Cl₂]</span></td><td>二氯·二氨合铂(II) · 平面正方</td><td>d⁸ · 有顺反异构（顺铂）</td><td>0 / 0 · 抗磁</td></tr>
+    </tbody>
+  </table>
+
+  <div class="subhead">03 解题程序</div>
+  <ol class="steps">
+    <li><b>定中心与配位数：</b>由配合物化学式扣除外界面离子得配离子电荷，反推中心金属氧化态与 d 电子数；逐一核对多齿配体以确定配位数。</li>
+    <li><b>判场强与自旋：</b>仅 d⁴–d⁷ 八面体需比较 Δ 与 P：弱场（H₂O/卤素）取高自旋，强场（CN⁻/CO/多数 Co³⁺ 氨合物）取低自旋。</li>
+    <li><b>算 μ 与 CFSE：</b>数出未成对电子 n 代入 <span class="formula">√[n(n+2)]</span>；若比较稳定性，除 CFSE 外须同时计入成对能变化。</li>
+  </ol>
+
+  <div class="subhead">04 易错辨析 &amp; 自测</div>
+  <ul class="pitfalls">
+    <li><b>把配体数当配位数：</b>[Cu(en)₂]²⁺ 虽仅 2 个 en 配体，但 en 为双齿配体，配位数为 4。</li>
+    <li><b>算错中心氧化态：</b>[Co(NH₃)₅Cl]Cl₂ 中外界 2 个 Cl⁻，故配离子为 +2，Co 为 +3 价；K₄[Fe(CN)₆] 中 Fe 为 +2 价。</li>
+    <li><b>把 μ 公式中的 n 当作总 d 电子数：</b>n 仅为<b>未成对电子数</b>（如低自旋 d⁶ 的 n=0，μ=0）。</li>
+    <li><b>认为有颜色必为 d–d 跃迁：</b>KMnO₄(d⁰)、Cr₂O₇²⁻(d⁰) 等显色源自配体→金属电荷迁移跃迁。</li>
+    <li><b>把热力学 K<sub>f</sub> 与动力学惰性混为一谈：</b>[Fe(CN)₆]⁴⁻ 热力学极稳且动力学惰性，[Ni(CN)₄]²⁻ 虽 K<sub>f</sub> 大但配体交换极快（活性）。</li>
+  </ul>
+
+  <details class="quiz"><summary>写出 [Co(NH₃)₆]Cl₃ 与 [Co(NO₂)(NH₃)₅]Cl₂ 的名称，并指出后者可能存在的异构类型。</summary><div class="answer"><b>答案：</b>三氯化六氨合钴(III)；二氯化硝基·五氨合钴(III)。后者因 NO₂⁻ 可分别以 N（硝基）或 O（亚硝酸根 −ONO⁻）配位，存在<b>键合异构</b>；若与外界 Cl⁻ 互换还可能有电离异构讨论（依具体化学式）。</div></details>
+  <details class="quiz"><summary>[Fe(H₂O)₆]²⁺ 和 [Fe(CN)₆]⁴⁻ 的磁矩差异来自什么？</summary><div class="answer"><b>答案：</b>中心均为 Fe²⁺（d⁶）。H₂O 是弱场配体，Δ<sub>o</sub> &lt; P，高自旋排布为 t₂g⁴e<sub>g</sub>²，有 4 个未成对电子（μ≈4.90 BM，顺磁）；CN⁻ 是强场配体，Δ<sub>o</sub> &gt; P，低自旋排布为 t₂g⁶，无未成对电子（μ=0，抗磁）。</div></details>
+  <details class="quiz"><summary>解释为何 [Cu(H₂O)₆]²⁺ 呈浅蓝色，加入过量氨水变为 [Cu(NH₃)₄]²⁺ 后呈深蓝色。</summary><div class="answer"><b>答案：</b>Cu²⁺(d⁹) 显色源自 d–d 跃迁。NH₃ 场强高于 H₂O，使分裂能 Δ 增大，吸收峰向高能（短波）方向移动，d–d 跃迁强度也增大，故由浅蓝变为深蓝。水溶液中实际常为轴位拉长的 [Cu(NH₃)₄(H₂O)₂]²⁺，常简写为 [Cu(NH₃)₄]²⁺。</div></details>
+</section>
+
+<section class="chapter" id="ch5">
+  <div class="chapter-head">
+    <div class="chapter-num">05</div>
+    <div>
+      <div class="chapter-kicker">CHAPTER 05</div>
+      <h2>气体</h2>
+      <p class="chapter-lead">理想气体状态方程、混合气体分压/分体积、分子运动速率与范德华真实气体修正。</p>
+    </div>
+  </div>
+
+  <div class="subhead">01 核心脉络</div>
+  <div class="key-grid">
+    <div class="key-card"><span class="k">理想气体模型</span><p>无体积、无作用力、弹性碰撞；高温低压下成立，<b>pV = nRT</b>。</p></div>
+    <div class="key-card"><span class="k">混合气体</span><p>Dalton 分压 <span class="formula">p<sub>i</sub> = x<sub>i</sub>p<sub>总</sub></span>；Amagat 分体积 <span class="formula">V<sub>i</sub> = x<sub>i</sub>V<sub>总</sub></span>。</p></div>
+    <div class="key-card"><span class="k">分子运动论</span><p>平均平动动能<b>仅取决于温度 T</b>；<span class="formula">v<sub>rms</sub> = √(3RT/M)</span>。</p></div>
+    <div class="key-card"><span class="k">真实气体</span><p>压缩因子 Z 与范德华方程（a 管引力、b 管体积）；<b>T<sub>c</sub></b> 为液化上限。</p></div>
+  </div>
+
+  <div class="subhead">02 核心结论与公式</div>
+  <ul>
+    <li><b>适用边界：</b>标准状况（273.15 K、101.325 kPa）下理想气体摩尔体积约 22.4 L·mol⁻¹（区别于热力学标准态 p°=100 kPa）。</li>
+    <li><b>速率分布：</b>同温下摩尔质量 M 越大，分布峰值越偏低速区、峰形越窄；升温使峰值右移、分布变宽变平。</li>
+    <li><b>真实气体与临界状态：</b>压缩因子 <span class="formula">Z = pV/(nRT)</span>（理想气体 Z=1；多数气体中压时引力占优 Z&lt;1、高压时分子体积占优 Z&gt;1；H₂、He 等排斥为主，Z 常大于 1）。超过临界温度 <span class="formula">T<sub>c</sub></span> 无论多大压力均不能液化；分子间作用越强，<span class="formula">T<sub>c</sub></span> 越高越易液化（SO₂、NH₃、Cl₂ &gt; O₂、N₂、H₂、He）。</li>
+  </ul>
+
+  <table class="formula-table">
+    <thead><tr><th>计算场景</th><th>公式</th><th>单位与限制条件</th></tr></thead>
+    <tbody>
+      <tr><td>状态方程与摩尔质量</td><td><span class="formula">pV = nRT</span>；<span class="formula">M = mRT/(pV) = ρRT/p</span></td><td><span class="formula">T</span> 必用 K；<span class="formula">R = 8.314 J·mol⁻¹·K⁻¹</span>（p 用 Pa、V 用 m³，或 p 用 kPa、V 用 L）。</td></tr>
+      <tr><td>混合气体分压 / 排水集气</td><td><span class="formula">p<sub>i</sub> = x<sub>i</sub>p<sub>总</sub> = n<sub>i</sub>RT/V</span>；<span class="formula">p<sub>总</sub> = p<sub>干气</sub> + p<sub>水蒸气</sub></span></td><td>V 为容器总体积；排水集气算干气必先扣同温水蒸气分压。</td></tr>
+      <tr><td>分体积与平均摩尔质量</td><td><span class="formula">V<sub>i</sub> = x<sub>i</sub>V<sub>总</sub> = n<sub>i</sub>RT/p<sub>总</sub></span>；<span class="formula">M̄ = Σx<sub>i</sub>M<sub>i</sub></span></td><td><span class="formula">x<sub>i</sub> = n<sub>i</sub>/n<sub>总</sub></span>，同温同压下等于体积分数。</td></tr>
+      <tr><td>分子动能与均方根速率</td><td><span class="formula">ε̄<sub>k</sub> = (3/2)kT</span>（1 mol 为 <span class="formula">3/2·RT</span>）；<span class="formula">v<sub>rms</sub> = √(3RT/M)</span></td><td>算 <span class="formula">v<sub>rms</sub></span> 时 <b>M 须用 kg·mol⁻¹</b>，R=8.314，得 m·s⁻¹。</td></tr>
+      <tr><td>范德华方程</td><td><span class="formula">(p + an²/V²)(V − nb) = nRT</span></td><td><span class="formula">a</span> 修正分子间引力（使实测 p 偏小故加回），<span class="formula">b</span> 修正分子自身体积（故减去）。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="subhead">03 解题程序</div>
+  <ol class="steps">
+    <li><b>统一单位：</b>温度加 273.15 化为 K；建议全程用 <span class="formula">kPa·L</span> 或 <span class="formula">Pa·m³</span> 搭配 <span class="formula">R=8.314</span>，避免 <span class="formula">0.0821</span> 混用出错。</li>
+    <li><b>分压/集气分离：</b>多组分求单组分压力先算摩尔分数 <span class="formula">x<sub>i</sub></span>；水面集气先查扣饱和水蒸气压 <span class="formula">p(H₂O)</span>。</li>
+    <li><b>速率比较：</b>先看温度是否相等（同温则平均平动动能相等），再比 <span class="formula">v<sub>rms</sub> ∝ √(T/M)</span>。</li>
+  </ol>
+
+  <div class="subhead">04 易错辨析 &amp; 自测</div>
+  <ul class="pitfalls">
+    <li><b>温度直接代 ℃ 或非标况乱用 22.4 L：</b>pV=nRT 中 T 须为开尔文；22.4 L·mol⁻¹ 仅限 0 ℃、101.325 kPa。</li>
+    <li><b>算 v<sub>rms</sub> 时 M 用 g·mol⁻¹：</b>未除以 1000 化作 kg·mol⁻¹，结果会缩小 √1000 倍。</li>
+    <li><b>把“同温同压同体积”等价于“同质量”：</b>仅物质的量 n 相同，质量取决于摩尔质量 M。</li>
+    <li><b>误以为 T<sub>c</sub> 以上继续加压可液化：</b>超过 T<sub>c</sub> 只能形成超临界流体，不可能出现气液两相界面。</li>
+  </ul>
+
+  <details class="quiz"><summary>27 ℃ 排水集气法收集 O₂ 500 mL，总压 100.0 kPa（该温度水蒸气压 3.57 kPa），求 O₂ 物质的量。</summary><div class="answer"><b>答案：</b>p(O₂) = 100.0 − 3.57 = 96.43 kPa；T = 300.15 K，V = 0.500 L；n = pV/(RT) = (96.43×0.500)/(8.314×300.15) ≈ 0.0193 mol。</div></details>
+  <details class="quiz"><summary>同温同压下等体积的 H₂ 和 O₂：物质的量、分子平均平动动能、v<sub>rms</sub> 分别有何关系？</summary><div class="answer"><b>答案：</b>n 相同；同温下分子平均平动动能 (3/2)kT 相同；v<sub>rms</sub>(H₂)/v<sub>rms</sub>(O₂) = √(32/2) = 4，H₂ 均方根速率为 O₂ 的 4 倍。</div></details>
+  <details class="quiz"><summary>为何真实气体在低温或高压下明显偏离理想气体状态方程？范德华方程如何修正？</summary><div class="answer"><b>答案：</b>高压下分子自身体积不可忽略，自由体积减小，用 V − nb 修正；低温下分子间引力显著，器壁碰撞压强降低，用 p + an²/V² 补回引力导致的压强损失。</div></details>
+</section>
+
+<section class="chapter" id="ch6">
+  <div class="chapter-head">
+    <div class="chapter-num">06</div>
+    <div>
+      <div class="chapter-kicker">CHAPTER 06</div>
+      <h2>化学热力学基础</h2>
+      <p class="chapter-lead">第一定律（ΔU、ΔH 反应热计算）与第二定律（ΔS、ΔG 自发方向与平衡限度）。</p>
+    </div>
+  </div>
+
+  <div class="subhead">01 核心脉络</div>
+  <div class="key-grid">
+    <div class="key-card"><span class="k">状态与途径</span><p>U、H、S、G、T、p、V 为<b>状态函数</b>；Q、W 为途径函数。</p></div>
+    <div class="key-card"><span class="k">第一定律</span><p>ΔU = Q + W；无非体积功时 <b>Q<sub>V</sub> = ΔU</b>，<b>Q<sub>p</sub> = ΔH</b>。</p></div>
+    <div class="key-card"><span class="k">热化学计算</span><p>盖斯定律、生成焓、燃烧焓、键焓估算；弹式量热计 <span class="formula">ΔH = ΔU + Δn<sub>g</sub>RT</span>。</p></div>
+    <div class="key-card"><span class="k">第二定律与限度</span><p>恒温恒压 <b>ΔG = ΔH − TΔS &lt; 0</b> 自发；<span class="formula">Δ<sub>r</sub>G° = −RT ln K°</span>。</p></div>
+  </div>
+
+  <div class="subhead">02 核心结论与公式</div>
+  <ul>
+    <li><b>盖斯定律与基准：</b>热化学方程式可线性加减、乘系数、倒写（ΔH 变号）。指定温度下<b>稳定单质</b>的 <span class="formula">Δ<sub>f</sub>H° = 0</span>、<span class="formula">Δ<sub>f</sub>G° = 0</span>，但标准摩尔熵 <b><span class="formula">S° ≠ 0</span></b>（仅 0 K 完美晶体 S=0，第三定律）；同种物质 <span class="formula">S°(g) &gt; S°(l) &gt; S°(s)</span>。</li>
+    <li><b>理想气体特性：</b>U、H 仅取决于温度；恒温过程 ΔU = 0、ΔH = 0；可逆膨胀比不可逆做功更多（W 更负）；绝热可逆膨胀对外做功使温度下降。</li>
+  </ul>
+
+  <table class="formula-table">
+    <thead><tr><th>热力学过程 / 计算路线</th><th>核心公式</th><th>适用条件与注意</th></tr></thead>
+    <tbody>
+      <tr><td>恒温可逆 / 恒外压膨胀</td><td>可逆 <span class="formula">W = −Q = −nRT ln(V₂/V₁)</span><br>恒外压 <span class="formula">W = −p<sub>外</sub>ΔV</span></td><td>理想气体恒温 ΔU = ΔH = 0；p<sub>外</sub>=0（自由膨胀）时 W=Q=0。</td></tr>
+      <tr><td>理想气体绝热可逆</td><td><span class="formula">Q = 0</span>；<span class="formula">ΔU = W = nC<sub>V,m</sub>ΔT</span>；<span class="formula">ΔH = nC<sub>p,m</sub>ΔT</span></td><td><span class="formula">pV<sup>γ</sup> = 常数</span>（<span class="formula">γ = C<sub>p</sub>/C<sub>V</sub></span>）；<span class="formula">C<sub>p,m</sub> − C<sub>V,m</sub> = R</span>。</td></tr>
+      <tr><td>生成焓 / 自由能法</td><td><span class="formula">Δ<sub>r</sub>X° = Σν Δ<sub>f</sub>X°(生成物) − Σν Δ<sub>f</sub>X°(反应物)</span></td><td>X 为 H 或 G；稳定单质项为 0（注意石墨 vs 金刚石区别）。</td></tr>
+      <tr><td>燃烧焓法</td><td><span class="formula">Δ<sub>r</sub>H° = Σν Δ<sub>c</sub>H°(反应物) − Σν Δ<sub>c</sub>H°(生成物)</span></td><td><b>方向与生成焓相反</b>；完全燃烧产物为 CO₂(g)、H₂O(l)、SO₂(g)。</td></tr>
+      <tr><td>键焓估算 / 量热计</td><td><span class="formula">Δ<sub>r</sub>H ≈ ΣE(断键) − ΣE(成键)</span><br><span class="formula">ΔH = ΔU + Δn<sub>g</sub>RT</span></td><td>键焓仅用于气相估算；弹式量热计恒容测得 Q<sub>V</sub> = ΔU，Δn<sub>g</sub> 只数气体。</td></tr>
+      <tr><td>方向与平衡关联</td><td><span class="formula">ΔG = ΔH − TΔS</span>；<span class="formula">Δ<sub>r</sub>G° = −RT ln K°</span><br><span class="formula">Δ<sub>r</sub>G = Δ<sub>r</sub>G° + RT ln Q = RT ln(Q/K°)</span></td><td>ΔS 单位常为 J，代入 ΔH−TΔS 须统一至 kJ 或 J；平衡时 ΔG = 0（非 ΔG° = 0）。</td></tr>
+    </tbody>
+  </table>
+
+  <table class="mini-table">
+    <thead><tr><th>ΔH</th><th>ΔS</th><th>ΔG = ΔH − TΔS 判据（恒温恒压无非体积功）</th><th>转折温度估算（假设不随 T 变）</th></tr></thead>
+    <tbody>
+      <tr><td>&lt; 0</td><td>&gt; 0</td><td>始终 &lt; 0 → 任何温度自发</td><td>—</td></tr>
+      <tr><td>&gt; 0</td><td>&lt; 0</td><td>始终 &gt; 0 → 任何温度非自发</td><td>—</td></tr>
+      <tr><td>&lt; 0</td><td>&lt; 0</td><td>低温 &lt; 0（自发），高温 &gt; 0（非自发）</td><td><span class="formula">T &lt; ΔH°/ΔS°</span> 时自发（焓驱动）</td></tr>
+      <tr><td>&gt; 0</td><td>&gt; 0</td><td>低温 &gt; 0（非自发），高温 &lt; 0（自发）</td><td><span class="formula">T &gt; ΔH°/ΔS°</span> 时自发（熵驱动）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="subhead">03 解题程序</div>
+  <ol class="steps">
+    <li><b>定过程：</b>先区分恒容/恒压、恒温/绝热、可逆/不可逆，再选 ΔU、Q、W 公式。</li>
+    <li><b>算反应热：</b>分清已知是 Δ<sub>f</sub>H°（生成物−反应物）、Δ<sub>c</sub>H°（反应物−生成物）还是键焓（断键−成键）；量热计先算 Q<sub>V</sub>=ΔU，再依气体分子数变化 Δn<sub>g</sub> 换算 ΔH。</li>
+    <li><b>判自发与求 K：</b>统一 ΔH、ΔS 单位后算 ΔG° = ΔH° − TΔS°；非标准态算 ΔG = ΔG° + RT ln Q，由 ΔG° = −RT ln K° 换算平衡常数。</li>
+  </ol>
+
+  <div class="subhead">04 易错辨析 &amp; 自测</div>
+  <ul class="pitfalls">
+    <li><b>燃烧焓公式减反：</b>生成焓“产物减反应物”，燃烧焓“反应物减产物”。</li>
+    <li><b>混淆单质的 S° 与 Δ<sub>f</sub>H°：</b>稳定单质 Δ<sub>f</sub>H°、Δ<sub>f</sub>G° 为 0，但 S° 大于 0。</li>
+    <li><b>把 ΔG° &lt; 0 等同于实际自发或速率快：</b>ΔG° 仅代表标准态热力学趋势，非标准态看 ΔG，快慢属动力学范畴。</li>
+    <li><b>算 ΔG = ΔH − TΔS 忘记单位统一：</b>ΔH 多为 kJ·mol⁻¹，ΔS 多为 J·mol⁻¹·K⁻¹，须乘 10⁻³ 或 10³ 统一。</li>
+    <li><b>系统熵减即判非自发：</b>孤立系统看总熵 <span class="formula">ΔS<sub>总</sub> = ΔS<sub>系统</sub> + ΔS<sub>环境</sub></span>（&gt; 0 自发，= 0 平衡；水结冰系统熵减但放热使环境熵增更多，低温仍自发）。</li>
+    <li><b>平衡时误写 ΔG° = 0：</b>任何条件达到平衡时是 <b>ΔG = 0</b>；ΔG° = 0 仅意味着 K° = 1。</li>
+  </ul>
+
+  <details class="quiz"><summary>弹式量热计测得 1 mol 某液态有机物完全燃烧的 Q<sub>V</sub> = −3264 kJ（消耗 2 mol O₂(g)，生成 1 mol CO₂(g) 和 2 mol H₂O(l)），求 298 K 下的燃烧焓 Δ<sub>c</sub>H°。</summary><div class="answer"><b>答案：</b>Δn<sub>g</sub> = 1 − 2 = −1；ΔH = ΔU + Δn<sub>g</sub>RT = −3264 + (−1)×8.314×298×10⁻³ ≈ −3266.5 kJ·mol⁻¹。</div></details>
+  <details class="quiz"><summary>某反应 ΔH° = −100 kJ·mol⁻¹，ΔS° = −200 J·mol⁻¹·K⁻¹，估算转折温度并判断 298 K 与 1000 K 下的自发性。</summary><div class="answer"><b>答案：</b>转折温度 T = ΔH°/ΔS° = (−100×10³)/(−200) = 500 K。298 K 时 ΔG° = −100 − 298×(−0.200) = −40.4 kJ·mol⁻¹ &lt; 0（自发）；1000 K 时 ΔG° = −100 + 200 = +100 kJ·mol⁻¹ &gt; 0（非自发）。</div></details>
+  <details class="quiz"><summary>已知 Δ<sub>f</sub>H°(NH₃, g) = −46.1 kJ·mol⁻¹，求 N₂(g) + 3H₂(g) → 2NH₃(g) 的 Δ<sub>r</sub>H°。</summary><div class="answer"><b>答案：</b>单质稳定态 Δ<sub>f</sub>H° = 0，Δ<sub>r</sub>H° = 2×(−46.1) − 0 = −92.2 kJ·mol⁻¹。</div></details>
+  <details class="quiz"><summary>为何 CaCO₃(s) → CaO(s) + CO₂(g) 常温非自发而高温自发？</summary><div class="answer"><b>答案：</b>分解吸热（ΔH &gt; 0）且生成气体使体系熵增（ΔS &gt; 0）；高温下 TΔS &gt; ΔH，使 ΔG = ΔH − TΔS &lt; 0 变为自发。</div></details>
+</section>
+
+<section class="chapter" id="ch7">
+  <div class="chapter-head">
+    <div class="chapter-num">07</div>
+    <div>
+      <div class="chapter-kicker">CHAPTER 07</div>
+      <h2>化学动力学基础</h2>
+      <p class="chapter-lead">反应速率定义、速率方程与级数积分式、Arrhenius 温度规律、反应机理与催化。</p>
+    </div>
+  </div>
+
+  <div class="subhead">01 核心脉络</div>
+  <div class="key-grid">
+    <div class="key-card"><span class="k">速率表示</span><p>平均速率 <span class="formula">Δc/Δt</span>、瞬时速率 <span class="formula">dc/dt</span>，按计量数归一化且恒取正值。</p></div>
+    <div class="key-card"><span class="k">速率方程</span><p><span class="formula">v = kc<sub>A</sub><sup>α</sup>c<sub>B</sub><sup>β</sup></span>；级数由实验定；0/1/2 级积分式与半衰期。</p></div>
+    <div class="key-card"><span class="k">温度与 E<sub>a</sub></span><p><b>Arrhenius 方程</b>定量关联 k 与 T；升温主因是活化分子比例剧增。</p></div>
+    <div class="key-card"><span class="k">机理与催化</span><p>多步反应速率由<b>慢步（决速步）</b>控制；催化剂降 E<sub>a</sub> 不改平衡。</p></div>
+  </div>
+
+  <div class="subhead">02 核心结论与公式</div>
+  <ul>
+    <li><b>速率与级数：</b>对 <span class="formula">aA + bB → dD + eE</span>，<span class="formula">v = −(1/a)dc<sub>A</sub>/dt = (1/d)dc<sub>D</sub>/dt</span>（单位 mol·L⁻¹·s⁻¹）。速率常数 <span class="formula">k</span> 与浓度无关，受温度、催化剂、溶剂影响；总级数 <span class="formula">n = α + β</span>，<b>非基元反应不得由总反应方程式直接读出级数</b>。</li>
+    <li><b>反应机理与催化：</b>基元反应（一步完成）的级数等于计量系数。多步反应总速率由最慢一步（决速步）控制，中间体不出现在总反应式中。催化剂通过提供新路径降低活化能 E<sub>a</sub> 使正逆速率同倍加快，<b>不改变 ΔH、ΔG、K° 及平衡组成</b>。</li>
+    <li><b>活化能与反应热：</b>对基元反应 <span class="formula">ΔH ≈ E<sub>a</sub>(正) − E<sub>a</sub>(逆)</span>；升温使高能活化分子百分数显著增加（主因），有效碰撞频率增加为次因。</li>
+  </ul>
+
+  <table class="formula-table">
+    <thead><tr><th>级数</th><th>积分速率式</th><th>半衰期 t<sub>1/2</sub></th><th>线性作图 / 斜率</th><th>k 的单位</th></tr></thead>
+    <tbody>
+      <tr><td>零级</td><td><span class="formula">c = c₀ − kt</span></td><td><span class="formula">c₀/(2k)</span>（∝ c₀）</td><td>c 对 t · 斜率 −k</td><td>mol·L⁻¹·s⁻¹</td></tr>
+      <tr><td>一级</td><td><span class="formula">ln(c/c₀) = −kt</span></td><td><span class="formula">ln 2 / k</span>（与 c₀ 无关）</td><td>ln c 对 t · 斜率 −k</td><td>s⁻¹</td></tr>
+      <tr><td>二级（2A 或等初浓 A+B）</td><td><span class="formula">1/c − 1/c₀ = kt</span></td><td><span class="formula">1/(k c₀)</span>（∝ 1/c₀）</td><td>1/c 对 t · 斜率 k</td><td>L·mol⁻¹·s⁻¹</td></tr>
+      <tr><td>Arrhenius 方程</td><td colspan="2"><span class="formula">k = A e<sup>−Ea/(RT)</sup></span>；<span class="formula">ln(k₂/k₁) = (E<sub>a</sub>/R)(1/T₁ − 1/T₂)</span></td><td>ln k 对 1/T · 斜率 −E<sub>a</sub>/R</td><td>E<sub>a</sub> 用 J·mol⁻¹</td></tr>
+    </tbody>
+  </table>
+
+  <div class="subhead">03 解题程序</div>
+  <ol class="steps">
+    <li><b>判级数：</b>比较初速率比（控制变量法）、核对“t<sub>1/2</sub> 是否随初浓度变化”（不变即一级），或检验三种线性作图。</li>
+    <li><b>算温度或速率常数：</b>套用 Arrhenius 两点式，代入前核对 <span class="formula">E<sub>a</sub></span> 为 J·mol⁻¹（对应 <span class="formula">R = 8.314</span>）、温度为 K。</li>
+    <li><b>推机理速率方程：</b>先写出决速步（慢步）的基元速率式；若其中含反应中间体，利用前面快平衡的 K 表达式将中间体浓度替换为反应物浓度。</li>
+  </ol>
+
+  <div class="subhead">04 易错辨析 &amp; 自测</div>
+  <ul class="pitfalls">
+    <li><b>按总反应系数写速率方程：</b>仅基元反应可直接按计量数写级数；如 2NO+O₂→2NO₂ 虽有时呈三分子形式，仍须经实验测定或机理推导。</li>
+    <li><b>误用二级简化式 1/c − 1/c₀ = kt：</b>该式仅适用于单一反应物 2A→产物 或初始浓度相等的 A+B→产物。</li>
+    <li><b>混用 E<sub>a</sub> 与 ΔH：</b>E<sub>a</sub> 为过渡态相对反应物的能垒（通常大于 0，基元反应一般如此），ΔH 为终态与始态的焓差，两者无直接大小替代关系。</li>
+    <li><b>认为催化剂能提高平衡转化率：</b>催化剂仅缩短达到平衡所需时间，不移动平衡。</li>
+    <li><b>Arrhenius 作图自变量取错：</b>必须是 <b>ln k 对 1/T</b> 作图（不是对 T），斜率才是 −E<sub>a</sub>/R。</li>
+  </ul>
+
+  <details class="quiz"><summary>某一级反应半衰期为 10 min，经过 30 min 后剩余反应物的百分数是多少？</summary><div class="answer"><b>答案：</b>30 min 为 3 个半衰期，剩余分数为 (1/2)³ = 1/8 = 12.5%。</div></details>
+  <details class="quiz"><summary>某反应 E<sub>a</sub> = 50.0 kJ·mol⁻¹，从 300 K 升温至 310 K，速率常数 k 约为原来的多少倍？</summary><div class="answer"><b>答案：</b>ln(k₂/k₁) = (50000/8.314)×(1/300 − 1/310) ≈ 0.647，故 k₂/k₁ = e<sup>0.647</sup> ≈ 1.91 倍。</div></details>
+  <details class="quiz"><summary>反应 2NO + O₂ → 2NO₂ 机理为：① 2NO ⇌ N₂O₂（快平衡，K），② N₂O₂ + O₂ → 2NO₂（慢，k₂），推导表观速率方程。</summary><div class="answer"><b>答案：</b>总速率由慢步决定：v = k₂[N₂O₂][O₂]。由快平衡得 K = [N₂O₂]/[NO]²，即 [N₂O₂] = K[NO]²，代入得 v = k₂K[NO]²[O₂] = k[NO]²[O₂]。</div></details>
+</section>
+
+<section class="chapter" id="ch8">
+  <div class="chapter-head">
+    <div class="chapter-num">08</div>
+    <div>
+      <div class="chapter-kicker">CHAPTER 08</div>
+      <h2>化学平衡原理</h2>
+      <p class="chapter-lead">标准平衡常数 K° 书写、Q 与 K 方向判据、多重平衡规则、van't Hoff 方程及 Le Chatelier 移动规律。</p>
+    </div>
+  </div>
+
+  <div class="subhead">01 核心脉络</div>
+  <div class="key-grid">
+    <div class="key-card"><span class="k">动态平衡</span><p>v<sub>正</sub> = v<sub>逆</sub> ≠ 0，各组分组成不变，<b>ΔG = 0</b>。</p></div>
+    <div class="key-card"><span class="k">K° 与方向</span><p>K° 无量纲，<b>只与温度有关</b>；Q &lt; K° 正向，Q &gt; K° 逆向。</p></div>
+    <div class="key-card"><span class="k">多重平衡</span><p>反应相加 K 相乘；倒写取倒数；计量数乘 n 则 K 取 n 次方。</p></div>
+    <div class="key-card"><span class="k">平衡移动</span><p>浓度、压力、温度与惰性气体影响；定量用 van't Hoff 与 ICE 表。</p></div>
+  </div>
+
+  <div class="subhead">02 核心结论与公式</div>
+  <ul>
+    <li><b>K° 书写规则：</b>对 <span class="formula">aA(g)+bB(aq) ⇌ dD(s)+eE(g)</span>，<span class="formula">K° = (p<sub>E</sub>/p°)<sup>e</sup> / [(p<sub>A</sub>/p°)<sup>a</sup>(c<sub>B</sub>/c°)<sup>b</sup>]</span>。气体用相对分压 <span class="formula">p<sub>i</sub>/p°</span>（p°=100 kPa），溶质用相对浓度 <span class="formula">c<sub>i</sub>/c°</span>（c°=1 mol·L⁻¹）；<b>纯固体、纯液体、稀溶液溶剂（水）活度均取 1 不写入</b>。</li>
+    <li><b>Le Chatelier 移动规律：</b>改变浓度或总压不改变 K°；增大总压向气体分子数减少方向移动（<span class="formula">Δn<sub>g</sub> = 0</span> 时无影响）。充入惰性气体：<b>恒容时各分压不变、平衡不移动</b>；<b>恒压时体积增大、向气体分子数增多方向移动</b>（<span class="formula">Δn<sub>g</sub> = 0</span> 时仍不移动）。</li>
+  </ul>
+
+  <table class="formula-table">
+    <thead><tr><th>关系 / 规则</th><th>表达式</th><th>条件与说明</th></tr></thead>
+    <tbody>
+      <tr><td>方向判据</td><td><span class="formula">Δ<sub>r</sub>G = RT ln(Q/K°)</span>；<span class="formula">Δ<sub>r</sub>G° = −RT ln K°</span></td><td><span class="formula">Q &lt; K°</span> 正向；<span class="formula">Q = K°</span> 平衡；<span class="formula">Q &gt; K°</span> 逆向。</td></tr>
+      <tr><td>K<sub>p</sub> 与 K<sub>c</sub></td><td><span class="formula">K<sub>p</sub> = K<sub>c</sub>(RT)<sup>Δn<sub>g</sub></sup></span></td><td><span class="formula">Δn<sub>g</sub> = Σν(气相产物) − Σν(气相反应物)</span>；R 须与压强/浓度单位匹配。</td></tr>
+      <tr><td>多重平衡</td><td>①+② → <span class="formula">K = K₁K₂</span>；①−② → <span class="formula">K = K₁/K₂</span>；倒写 <span class="formula">1/K</span>；乘 n <span class="formula">K<sup>n</sup></span></td><td>ΔG° 线性加减对应 K 乘除与乘方。</td></tr>
+      <tr><td>van't Hoff 方程</td><td><span class="formula">ln(K₂/K₁) = −(Δ<sub>r</sub>H°/R)(1/T₂ − 1/T₁)</span></td><td>吸热（ΔH°&gt;0）升温 K 增大；放热（ΔH°&lt;0）升温 K 减小。ΔH° 用 J·mol⁻¹。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="subhead">03 解题程序（ICE 表）</div>
+  <ol class="steps">
+    <li><b>配平并写 K°：</b>核对聚集状态符号，剔除纯固/纯液项，确认所求为分压 K° 还是浓度 K<sub>c</sub>。</li>
+    <li><b>列三行表：</b>按初始（I）、变化（C，按计量比设 x）、平衡（E）列出各气相/溶质浓度或分压。</li>
+    <li><b>求解与验算：</b>K 极小时可忽略微小 x（需检验 x/c₀ &lt; 5%）；K 极大时先假设几乎完全转化再反向设微扰；最后代回检验 Q = K°。</li>
+  </ol>
+
+  <div class="subhead">04 易错辨析 &amp; 自测</div>
+  <ul class="pitfalls">
+    <li><b>把纯固体写进 K° 或增减固体以为会移动平衡：</b>只要固相存在，其活度恒为 1，增减纯固体不改变 Q 与平衡状态。</li>
+    <li><b>认为充入惰性气体必然不移动平衡：</b>恒容不移，但恒压充入等效于减压稀释，会向气体分子数增多方向移动。</li>
+    <li><b>把 K 极大等同于“反应速率快”或“必然完全转化”：</b>K 仅反映热力学限度，不代表速率；转化率还受投料比、总压等制约。</li>
+    <li><b>混淆平衡时 Q 与 K：</b>平衡时永远是 <b>Q = K</b>（不是 Q = 1）；仅当 ΔG° = 0 时才有 K° = 1。</li>
+  </ul>
+
+  <details class="quiz"><summary>CaCO₃(s) ⇌ CaO(s) + CO₂(g)，某温度平衡时 p(CO₂) = 25.0 kPa，写出 K° 表达式并求值。</summary><div class="answer"><b>答案：</b>CaCO₃、CaO 为纯固体不写入；K° = p(CO₂)/p° = 25.0/100 = 0.250（无量纲）。</div></details>
+  <details class="quiz"><summary>反应 N₂(g)+3H₂(g) ⇌ 2NH₃(g)（ΔH° = −92.2 kJ·mol⁻¹）：升温、加压、恒压充 Ar、加催化剂对 NH₃ 平衡量有何影响？</summary><div class="answer"><b>答案：</b>升温：逆向移动（K 减小），NH₃ 减少；加压：正向移动（气体分子数 4→2），NH₃ 增多；恒压充 Ar：体积增大、分压降低，逆向移动，NH₃ 减少；催化剂：加快达平衡速率，平衡量及 K 均不变。</div></details>
+  <details class="quiz"><summary>某反应 298 K 时 K° = 1.0×10⁵，求 Δ<sub>r</sub>G°。</summary><div class="answer"><b>答案：</b>Δ<sub>r</sub>G° = −RT ln K° = −8.314×298×ln(1.0×10⁵) ≈ −2.85×10⁴ J·mol⁻¹ ≈ −28.5 kJ·mol⁻¹。</div></details>
+</section>
+
+<section class="chapter" id="ch9">
+  <div class="chapter-head">
+    <div class="chapter-num">09</div>
+    <div>
+      <div class="chapter-kicker">CHAPTER 09</div>
+      <h2>酸碱平衡与配位平衡</h2>
+      <p class="chapter-lead">质子酸碱与 Lewis 酸碱、弱酸弱碱及盐水解 pH 计算、缓冲溶液与配位竞争平衡。</p>
+    </div>
+  </div>
+
+  <div class="subhead">01 核心脉络</div>
+  <div class="key-grid">
+    <div class="key-card"><span class="k">酸碱理论</span><p>Arrhenius（H⁺/OH⁻）、Brønsted（质子转移）、<b>Lewis（电子对受/给体）</b>。</p></div>
+    <div class="key-card"><span class="k">共轭与弱电解质</span><p><span class="formula">K<sub>a</sub>·K<sub>b</sub> = K<sub>w</sub></span>；一元弱酸近似与多元弱酸分步电离。</p></div>
+    <div class="key-card"><span class="k">水解与缓冲</span><p><b>谁弱谁水解</b>；缓冲溶液 <span class="formula">pH = pK<sub>a</sub> + lg(c<sub>b</sub>/c<sub>a</sub>)</span>。</p></div>
+    <div class="key-card"><span class="k">配位竞争</span><p>K<sub>f</sub> 与 K<sub>d</sub>；酸效应 <span class="formula">K<sub>f</sub>′ = K<sub>f</sub>α<sub>Y</sub></span> 及与沉淀平衡耦合。</p></div>
+  </div>
+
+  <div class="subhead">02 核心结论与公式</div>
+  <ul>
+    <li><b>三种酸碱视角：</b>Arrhenius（水溶液中电离出 H⁺/OH⁻）；Brønsted（质子给体为酸、受体为碱，共轭对差 1 个 H⁺，强酸对应弱共轭碱）；Lewis（电子对受体为酸如 BF₃/AlCl₃/金属离子，给体为碱如 NH₃/OH⁻/Cl⁻，覆盖配位键与非水体系）。</li>
+    <li><b>多元弱酸与同离子/盐效应：</b>多元弱酸因 <span class="formula">K<sub>a1</sub> ≫ K<sub>a2</sub></span>，[H⁺] 由第一步决定，二元弱酸（如 H₂S）纯水饱和溶液中 <span class="formula">[S²⁻] ≈ K<sub>a2</sub></span>。加入含共同离子强电解质抑制电离/水解（同离子效应）；加入无共同离子中性盐因离子强度增大略微增大电离度（盐效应，弱于同离子效应）。</li>
+    <li><b>盐类水解与缓冲规律：</b>“谁弱谁水解、越弱越水解”；升温及稀释均使水解度增大；稀释后酸（碱）性均减弱，pH 趋近 7。缓冲溶液有效范围为 <span class="formula">pK<sub>a</sub> ± 1</span>，总浓度越大、共轭比越接近 1:1 时缓冲容量越大；稀释时理想 pH 不变但缓冲容量下降。</li>
+    <li><b>配位平衡与竞争：</b><span class="formula">K<sub>f</sub> = [ML<sub>n</sub>]/([M][L]<sup>n</sup>) = 1/K<sub>d</sub></span>。加酸会使 NH₃、CN⁻、EDTA 等配体质子化使游离 [L] 下降（EDTA 用条件稳定常数 <span class="formula">K<sub>f</sub>′ = K<sub>f</sub>α<sub>Y</sub></span>）；加入更强配体或更难溶沉淀剂均可置换原配合物。</li>
+  </ul>
+
+  <table class="formula-table">
+    <thead><tr><th>水溶液体系</th><th>计算公式</th><th>适用条件 / 典型例子</th></tr></thead>
+    <tbody>
+      <tr><td>水的自偶电离与共轭对</td><td><span class="formula">K<sub>w</sub> = [H⁺][OH⁻] = 1.0×10⁻¹⁴</span>（25 ℃）<br><span class="formula">pH + pOH = pK<sub>w</sub> = 14.00</span>；<span class="formula">K<sub>a</sub>·K<sub>b</sub> = K<sub>w</sub></span></td><td>仅 25 ℃ 时 pK<sub>w</sub>=14；K<sub>a</sub>·K<sub>b</sub>=K<sub>w</sub> <b>仅限同一共轭酸碱对</b>。</td></tr>
+      <tr><td>一元弱酸 HA / 弱碱 B</td><td><span class="formula">[H⁺] ≈ √(K<sub>a</sub>c)</span>；<span class="formula">α ≈ √(K<sub>a</sub>/c)</span><br><span class="formula">[OH⁻] ≈ √(K<sub>b</sub>c)</span></td><td>须满足 <span class="formula">c/K ≥ 400</span> 且 <span class="formula">α &lt; 5%</span>；极稀或 K 较大时解一元二次方程。</td></tr>
+      <tr><td>强酸弱碱盐 / 弱酸强碱盐</td><td><span class="formula">K<sub>h</sub> = K<sub>w</sub>/K<sub>b</sub></span> → <span class="formula">[H⁺] ≈ √(K<sub>h</sub>c)</span><br><span class="formula">K<sub>h</sub> = K<sub>w</sub>/K<sub>a</sub></span> → <span class="formula">[OH⁻] ≈ √(K<sub>h</sub>c)</span></td><td>NH₄Cl 等一元弱碱强酸盐显酸性（FeCl₃ 为多级水解，只作定性显酸性）；NaAc、Na₂CO₃ 显碱性；强酸强碱盐不水解。</td></tr>
+      <tr><td>两性物质 / 酸式盐 HA⁻</td><td><span class="formula">pH ≈ ½(pK<sub>a1</sub> + pK<sub>a2</sub>)</span></td><td>比较 <span class="formula">K<sub>a2</sub></span> 与 <span class="formula">K<sub>b</sub> = K<sub>w</sub>/K<sub>a1</sub></span>：NaHCO₃、Na₂HPO₄ 显碱；NaH₂PO₄、NaHSO₄ 显酸。</td></tr>
+      <tr><td>缓冲溶液 HA/A⁻</td><td><span class="formula">pH = pK<sub>a</sub> + lg(c<sub>A⁻</sub>/c<sub>HA</sub>) = pK<sub>a</sub> + lg(n<sub>A⁻</sub>/n<sub>HA</sub>)</span></td><td>加少量强酸/碱先做计量消耗，再代新比值；如 HAc/NaAc（pK<sub>a</sub>≈4.74）。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="subhead">03 解题程序</div>
+  <ol class="steps">
+    <li><b>定体系：</b>分清强酸/碱、一元弱酸/碱、盐水解、两性物质、缓冲溶液还是配位体系，忽略次要平衡（如极高浓度下的水电离）。</li>
+    <li><b>检条件：</b>弱酸弱碱算 <span class="formula">c/K</span>，≥ 400 用根号近似，否则解二次方程；缓冲加酸碱先中和再代入 Henderson–Hasselbalch 式。</li>
+    <li><b>配位耦合：</b>计算 K<sub>f</sub> 必用<b>游离配体平衡浓度 [L]</b>；涉及沉淀溶解（如 AgCl 溶于氨水）时，总反应常数 <span class="formula">K = K<sub>sp</sub>·K<sub>f</sub></span>。</li>
+  </ol>
+
+  <div class="subhead">04 易错辨析 &amp; 自测</div>
+  <ul class="pitfalls">
+    <li><b>将 pH+pOH=14 或 K<sub>a</sub>·K<sub>b</sub>=K<sub>w</sub> 无条件套用：</b>前者仅 25 ℃ 成立；后者仅对同一对共轭酸碱（如 HAc 与 Ac⁻）成立。</li>
+    <li><b>误判稀释对弱酸与盐水解的 pH 方向：</b>稀释弱酸电离度增大，但 [H⁺] 减小、pH 升高趋近 7；盐稀释水解度增大，pH 同样趋近 7。</li>
+    <li><b>认为弱酸弱碱盐必然显中性：</b>酸碱性由 K<sub>a</sub> 与 K<sub>b</sub> 相对大小决定（NH₄Ac 近似中性是因二者数值偶近）。</li>
+    <li><b>把配体总投料浓度当游离 [L]：</b>配体与金属配合会消耗 n 倍配体，须用物料守恒扣减已配位量。</li>
+    <li><b>认为 AgCl 溶于氨水改变了 K<sub>sp</sub>：</b>K<sub>sp</sub> 只随温度变化；氨水通过配位降低游离 [Ag⁺] 使溶解平衡右移。</li>
+  </ul>
+
+  <details class="quiz"><summary>0.10 mol·L⁻¹ HAc（K<sub>a</sub> = 1.8×10⁻⁵）与 0.10 mol·L⁻¹ NH₄Cl（K<sub>b</sub>(NH₃) = 1.8×10⁻⁵）溶液的近似 pH 分别为多少？</summary><div class="answer"><b>答案：</b>HAc：c/K<sub>a</sub> = 5556 ≥ 400，[H⁺] ≈ √(1.8×10⁻⁵×0.10) = 1.34×10⁻³ mol·L⁻¹，pH ≈ 2.87。NH₄Cl：K<sub>h</sub> = K<sub>w</sub>/K<sub>b</sub> = 5.56×10⁻¹⁰，[H⁺] ≈ √(5.56×10⁻¹¹) = 7.45×10⁻⁶ mol·L⁻¹，pH ≈ 5.13。</div></details>
+  <details class="quiz"><summary>为什么 NaHCO₃ 溶液显碱性而 NaH₂PO₄ 溶液显酸性？（已知 H₂CO₃：pK<sub>a1</sub>=6.38, pK<sub>a2</sub>=10.25；H₃PO₄：pK<sub>a1</sub>=2.12, pK<sub>a2</sub>=7.21）</summary><div class="answer"><b>答案：</b>对 HCO₃⁻，K<sub>a2</sub>=5.6×10⁻¹¹，水解 K<sub>b</sub>=K<sub>w</sub>/K<sub>a1</sub>=2.4×10⁻⁸ &gt; K<sub>a2</sub>，水解占优显碱性（pH ≈ ½(6.38+10.25) = 8.32）；对 H₂PO₄⁻，K<sub>a2</sub>=6.2×10⁻⁸，水解 K<sub>b</sub>=K<sub>w</sub>/K<sub>a1</sub>=1.3×10⁻¹² &lt; K<sub>a2</sub>，电离占优显酸性。</div></details>
+  <details class="quiz"><summary>在 1.0 L pH=4.74 的缓冲溶液（含 0.20 mol HAc 与 0.20 mol NaAc）中加入 0.020 mol HCl（忽略体积变化），求新 pH。</summary><div class="answer"><b>答案：</b>加入 H⁺ 与 Ac⁻ 定量反应：n(Ac⁻) = 0.20 − 0.02 = 0.18 mol，n(HAc) = 0.20 + 0.02 = 0.22 mol；pH = 4.74 + lg(0.18/0.22) ≈ 4.65。</div></details>
+</section>
+
+<section class="chapter" id="ch10">
+  <div class="chapter-head">
+    <div class="chapter-num">10</div>
+    <div>
+      <div class="chapter-kicker">CHAPTER 10</div>
+      <h2>沉淀溶解平衡</h2>
+      <p class="chapter-lead">溶度积 K<sub>sp</sub> 与溶解度 s 换算、溶度积规则、沉淀的溶解路线、分步沉淀与沉淀转化。</p>
+    </div>
+  </div>
+
+  <div class="subhead">01 核心脉络</div>
+  <div class="key-grid">
+    <div class="key-card"><span class="k">K<sub>sp</sub> 与溶解度</span><p>同化学计量比才可用 K<sub>sp</sub> 直接比溶解度；异型须先换算 <b>s</b>。</p></div>
+    <div class="key-card"><span class="k">溶度积规则</span><p>Q &lt; K<sub>sp</sub> 未饱和；Q = K<sub>sp</sub> 平衡；<b>Q &gt; K<sub>sp</sub> 析出沉淀</b>。</p></div>
+    <div class="key-card"><span class="k">沉淀溶解</span><p>酸溶（弱酸根质子化）、配位溶、氧化还原溶，降低游离离子浓度。</p></div>
+    <div class="key-card"><span class="k">分步与转化</span><p>谁所需沉淀剂浓度小谁先沉淀；转化看耦合反应总 K。</p></div>
+  </div>
+
+  <div class="subhead">02 核心结论与公式</div>
+  <ul>
+    <li><b>溶度积与溶解度通式：</b>对 <span class="formula">A<sub>m</sub>B<sub>n</sub>(s) ⇌ mA<sup>n⁺</sup> + nB<sup>m⁻</sup></span>，<span class="formula">K<sub>sp</sub> = [A]<sup>m</sup>[B]<sup>n</sup></span>（只随温度变），纯水摩尔溶解度 <span class="formula">s = [K<sub>sp</sub>/(m<sup>m</sup>n<sup>n</sup>)]<sup>1/(m+n)</sup></span>。</li>
+    <li><b>完全沉淀近似判据：</b>通常以待测离子残余浓度 <span class="formula">≤ 1.0×10⁻⁵ mol·L⁻¹</span> 作为沉淀完全标准。</li>
+    <li><b>同离子效应 vs 盐效应：</b>加入含共同离子的强电解质使溶解度显著降低（K<sub>sp</sub> 不变）；加入无共同离子中性盐增大离子强度使溶解度略增。</li>
+    <li><b>分步沉淀与分离：</b>向混合溶液滴加沉淀剂时，<b>所需沉淀剂浓度最小的离子先沉淀</b>（浓度相近且同型时才是 K<sub>sp</sub> 小的先沉）。当前一种离子完全沉淀（≤10⁻⁵ mol·L⁻¹）时第二种离子仍未开始沉淀，方可简单分离。</li>
+  </ul>
+
+  <table class="formula-table">
+    <thead><tr><th>沉淀型别 / 过程</th><th>表达式 / 换算</th><th>实例与要点</th></tr></thead>
+    <tbody>
+      <tr><td>AB 型（1:1）</td><td><span class="formula">K<sub>sp</sub> = s²</span>；<span class="formula">s = √K<sub>sp</sub></span></td><td>AgCl、BaSO₄</td></tr>
+      <tr><td>A₂B / AB₂ 型（2:1 / 1:2）</td><td><span class="formula">K<sub>sp</sub> = 4s³</span>；<span class="formula">s = (K<sub>sp</sub>/4)<sup>1/3</sup></span></td><td>Ag₂CrO₄（K<sub>sp</sub>≈1.1×10⁻¹² → s≈6.5×10⁻⁵ &gt; AgCl 的 1.3×10⁻⁵）、CaF₂</td></tr>
+      <tr><td>A₃B / AB₃ 型（3:1 / 1:3）</td><td><span class="formula">K<sub>sp</sub> = 27s⁴</span>；<span class="formula">s = (K<sub>sp</sub>/27)<sup>1/4</sup></span></td><td>Ag₃PO₄、Fe(OH)₃</td></tr>
+      <tr><td>沉淀转化（1:1 同型）</td><td><span class="formula">K = K<sub>sp</sub>(原) / K<sub>sp</sub>(新)</span></td><td>AgCl+Br⁻⇌AgBr+Cl⁻（K≈360 有利）；BaSO₄+CO₃²⁻⇌BaCO₃+SO₄²⁻（K≈0.022 需饱和 Na₂CO₃ 多次浸取）</td></tr>
+      <tr><td>沉淀转化（不同计量比）</td><td>按配平反应幂次相除</td><td>如 <span class="formula">2AgCl + S²⁻ ⇌ Ag₂S + 2Cl⁻</span>：<span class="formula">K = K<sub>sp</sub>(AgCl)² / K<sub>sp</sub>(Ag₂S)</span></td></tr>
+      <tr><td>酸 / 配位 / 氧化还原溶</td><td>酸溶按配平反应：<span class="formula">K = K<sub>sp</sub> /（对应酸根的 K<sub>a</sub> 乘积）</span>；配位溶：<span class="formula">K = K<sub>sp</sub>·K<sub>f</sub></span></td><td>如 CaCO₃+2H⁺ ⇌ Ca²⁺+H₂CO₃，K = K<sub>sp</sub>/(K<sub>a1</sub>K<sub>a2</sub>)；AgCl 溶于 NH₃（K = K<sub>sp</sub>·K<sub>f</sub>）；CuS 溶于热浓 HNO₃（氧化 S²⁻）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="subhead">03 解题程序</div>
+  <ol class="steps">
+    <li><b>混合先算稀释：</b>两溶液混合先按总体积重算各离子初始浓度，再代 <span class="formula">Q</span> 与 <span class="formula">K<sub>sp</sub></span> 比较。</li>
+    <li><b>有同离子算 s：</b>设溶解度为 s，令共同离子总浓度近似等于外加电解质浓度（如 <span class="formula">[Cl⁻] ≈ c(NaCl)</span>），直接反解 s。</li>
+    <li><b>分步沉淀判定：</b>分别代入各离子浓度算出“开始沉淀所需沉淀剂浓度”，数值小者先沉；再算前者降至 <span class="formula">10⁻⁵ mol·L⁻¹</span> 时沉淀剂浓度是否已达后者开始沉淀阈值。</li>
+  </ol>
+
+  <div class="subhead">04 易错辨析 &amp; 自测</div>
+  <ul class="pitfalls">
+    <li><b>异型化合物直接用 K<sub>sp</sub> 比溶解度：</b>Ag₂CrO₄ 的 K<sub>sp</sub> 虽小于 AgCl 两个数量级，但 1:2 型换算后纯水溶解度反而更大。</li>
+    <li><b>混合后直接用原浓度算 Q：</b>等体积混合浓度须减半；漏掉稀释会导致错误判断析出沉淀。</li>
+    <li><b>认为所有沉淀都溶于强酸：</b>AgCl、BaSO₄ 等强酸对应盐不溶于稀酸，须用配位、转化或氧化还原。</li>
+    <li><b>不同计量比沉淀转化直接 K<sub>sp1</sub>/K<sub>sp2</sub>：</b>必须写出配平的离子方程式，按系数对 K<sub>sp</sub> 取幂后再相除。</li>
+  </ul>
+
+  <details class="quiz"><summary>等体积混合 0.010 mol·L⁻¹ AgNO₃ 与 0.010 mol·L⁻¹ NaCl，能否生成 AgCl 沉淀？（K<sub>sp</sub> = 1.8×10⁻¹⁰）</summary><div class="answer"><b>答案：</b>混合后 [Ag⁺] = [Cl⁻] = 0.0050 mol·L⁻¹；Q = 2.5×10⁻⁵ ≫ K<sub>sp</sub>，立即析出 AgCl 沉淀。</div></details>
+  <details class="quiz"><summary>已知 K<sub>sp</sub>(BaSO₄)=1.1×10⁻¹⁰、K<sub>sp</sub>(BaCO₃)=5.1×10⁻⁹，说明如何实现 BaSO₄ 向 BaCO₃ 的转化。</summary><div class="answer"><b>答案：</b>BaSO₄(s) + CO₃²⁻ ⇌ BaCO₃(s) + SO₄²⁻ 的 K = K<sub>sp</sub>(BaSO₄)/K<sub>sp</sub>(BaCO₃) ≈ 0.022 &lt; 1。利用勒夏特列原理，可用高浓度（饱和）Na₂CO₃ 溶液反复浸取并不断移去生成的 SO₄²⁻，使 Q &lt; K 推动反应右移。</div></details>
+  <details class="quiz"><summary>为什么 AgCl 可溶于氨水而 AgI 不溶？（K<sub>sp</sub>(AgCl)=1.8×10⁻¹⁰，K<sub>sp</sub>(AgI)=8.5×10⁻¹⁷，K<sub>f</sub>([Ag(NH₃)₂]⁺)=1.7×10⁷）</summary><div class="answer"><b>答案：</b>溶解耦合反应 AgX + 2NH₃ ⇌ [Ag(NH₃)₂]⁺ + X⁻ 的 K = K<sub>sp</sub>·K<sub>f</sub>。对 AgCl，K ≈ 3.1×10⁻³（较大，易溶）；对 AgI，K ≈ 1.4×10⁻⁹（极小，几乎不溶）。</div></details>
+</section>
+
+<section class="chapter" id="ch11">
+  <div class="chapter-head">
+    <div class="chapter-num">11</div>
+    <div>
+      <div class="chapter-kicker">CHAPTER 11</div>
+      <h2>电化学基础</h2>
+      <p class="chapter-lead">氧化还原配平、原电池与标准还原电势 E°、Nernst 方程、元素电势图、电解与腐蚀防护。</p>
+    </div>
+  </div>
+
+  <div class="subhead">01 核心脉络</div>
+  <div class="key-grid">
+    <div class="key-card"><span class="k">氧化还原与电池</span><p>半反应法配平；原电池<b>负氧正还</b>，左负右正写电池符号。</p></div>
+    <div class="key-card"><span class="k">热力学关联</span><p><span class="formula">ΔG° = −nFE° = −RT ln K°</span>；<b>E° 为强度量</b>，不随计量系数倍乘。</p></div>
+    <div class="key-card"><span class="k">Nernst 与图谱</span><p>浓度、pH、配位/沉淀改 E；<b>E-pH 图</b>与<b>元素电势图</b>判歧化。</p></div>
+    <div class="key-card"><span class="k">电解与腐蚀</span><p>电解池<b>正氧负还</b>；析氢/吸氧腐蚀；白铁保护 vs 马口铁加速。</p></div>
+  </div>
+
+  <div class="subhead">02 核心结论与公式</div>
+  <ul>
+    <li><b>氧化数规则：</b>单质为 0；H 常为 +1（金属氢化物 −1）；O 常为 −2（过氧化物 −1，OF₂ 中 +2）；代数和等于物种净电荷。</li>
+    <li><b>标准氢电极 (SHE) 与甘汞电极：</b>2H⁺+2e⁻⇌H₂（a(H⁺)=1, p(H₂)=100 kPa）规定为 E°=0 V 参比零点；饱和甘汞电极 Hg|Hg₂Cl₂(s)|KCl(sat) 在 25 ℃ 下 E≈+0.2412 V（相对 SHE）。</li>
+    <li><b>氧化还原强度与反应方向：</b>E°（均指<b>还原电势</b>）越大，氧化型得电子氧化性越强，对应还原型还原性越弱。强氧化剂 + 强还原剂 → 弱氧化剂 + 弱还原剂（实际非标准态用 E = E<sub>阴</sub> − E<sub>阳</sub> &gt; 0 判自发）。</li>
+    <li><b>E-pH 图与水稳定边界（298 K, 100 kPa）：</b>水平线为纯氧化还原，垂直线为纯酸碱平衡，斜线含 H⁺ 与 e⁻ 转移。上边界 O₂/H₂O：<span class="formula">E ≈ 1.23 − 0.05916 pH</span>；下边界 H⁺/H₂：<span class="formula">E ≈ −0.05916 pH</span>（仅热力学边界，实际还须考虑钝化与超电势）。</li>
+    <li><b>金属腐蚀与防护：</b>酸性介质多为析氢腐蚀（2H⁺+2e⁻→H₂），中性/碱性多为吸氧腐蚀（O₂+2H₂O+4e⁻→4OH⁻）。防腐法：牺牲阳极法（Zn/Mg/Al 接被保护铁）或外加电流阴极保护（被保护金属接电源负极）。白铁（镀锌）破损后 Zn 牺牲保铁；马口铁（镀锡）破损后 Fe 更活泼作负极加速腐蚀。</li>
+  </ul>
+
+  <table class="formula-table">
+    <thead><tr><th>电化学核心关系</th><th>公式（298.15 K）</th><th>变量与限制说明</th></tr></thead>
+    <tbody>
+      <tr><td>电池电动势与热力学</td><td><span class="formula">E<sub>cell</sub> = E<sub>阴极</sub> − E<sub>阳极</sub></span><br><span class="formula">Δ<sub>r</sub>G = −nFE</span>；<span class="formula">E°<sub>cell</sub> = (0.05916/n) lg K°</span></td><td>均取还原电势；<span class="formula">F = 96485 C·mol⁻¹</span>；n 为配平式转移电子数；平衡时 E=0, Q=K°。</td></tr>
+      <tr><td>Nernst 方程（总电池 / 半反应）</td><td>总电池：<span class="formula">E = E° − (0.05916/n) lg Q</span><br>半反应：<span class="formula">E = E° + (0.05916/n) lg(a<sub>Ox</sub>/a<sub>Red</sub>)</span></td><td>含 H⁺/OH⁻ 半反应 <b>Q 须计入 [H⁺]/[OH⁻] 幂次</b>；纯固体、纯液体活度取 1。</td></tr>
+      <tr><td>氢电极 / 金属电极特例</td><td>氢电极：<span class="formula">E = −0.05916 pH</span>（p(H₂)=100 kPa）<br>金属：<span class="formula">E = E° + (0.05916/n) lg[M<sup>n⁺</sup>]</span></td><td>加配体/沉淀剂降低 [M<sup>n⁺</sup>] 时，电极电势下降（还原型更易被氧化）。</td></tr>
+      <tr><td>元素电势图（高价在左）</td><td>跨步：<span class="formula">E° = (n₁E₁° + n₂E₂°)/(n₁ + n₂)</span><br>歧化判据：<span class="formula">E°(右) &gt; E°(左)</span></td><td>例：Cu²⁺—(+0.153 V)—Cu⁺—(+0.521 V)—Cu，E°(右)&gt;E°(左) → Cu⁺ 易歧化。</td></tr>
+      <tr><td>法拉第电解定律</td><td><span class="formula">q = n(e⁻)F = I·t</span>；<span class="formula">m = M·q/(z·F)</span></td><td>q 为电量（C），z 为 1 mol 产物转移电子数；实际产物还须考虑浓度与超电势。</td></tr>
+    </tbody>
+  </table>
+
+  <table class="mini-table">
+    <thead><tr><th>装置 / 过程</th><th>阳极（氧化）</th><th>阴极（还原）</th><th>典型总反应 / 电压</th></tr></thead>
+    <tbody>
+      <tr><td>原电池 / 电解池区分</td><td>原电池：负极 · 电解池：正极（接电源正）</td><td>原电池：正极 · 电解池：负极（接电源负）</td><td>口诀：原电池“负氧正还”，电解池“正氧负还”</td></tr>
+      <tr><td>铅酸蓄电池（放电）</td><td>Pb → PbSO₄</td><td>PbO₂ → PbSO₄</td><td>Pb+PbO₂+2H₂SO₄ → 2PbSO₄+2H₂O（~2 V/格）</td></tr>
+      <tr><td>氢氧燃料电池</td><td>H₂（负极）</td><td>O₂（正极）</td><td>2H₂ + O₂ → 2H₂O（E° ≈ 1.23 V）</td></tr>
+      <tr><td>电解饱和 NaCl 水溶液</td><td>2Cl⁻ → Cl₂↑ + 2e⁻</td><td>2H₂O + 2e⁻ → H₂↑ + 2OH⁻</td><td>稀溶液阳极改析 O₂</td></tr>
+      <tr><td>电解 CuSO₄（惰性 / Cu 极）</td><td>惰性：H₂O→O₂；Cu极：Cu→Cu²⁺</td><td>Cu²⁺ + 2e⁻ → Cu</td><td>Cu 电极用于电镀与电解精炼</td></tr>
+    </tbody>
+  </table>
+
+  <div class="subhead">03 解题程序</div>
+  <ol class="steps">
+    <li><b>半反应配平：</b>拆氧化/还原半反应 → 酸性用 H₂O 配 O、H⁺ 配 H（碱性用 OH⁻/H₂O）→ 用 e⁻ 配平电荷 → 取最小公倍数消去电子合并。</li>
+    <li><b>求 E°、ΔG°、K°：</b>直接按“高还原电势作阴极、低者作阳极”算 E°<sub>cell</sub> = E°<sub>阴</sub> − E°<sub>阳</sub>，再算 ΔG° = −nFE° 及 lg K° = nE°/0.05916。</li>
+    <li><b>非标准态与歧化：</b>写出含 H⁺/配体的完整总反应 Q 代入 Nernst 方程；元素电势图按“n·E° 守恒”求跨步电势并比左右判断歧化。</li>
+  </ol>
+
+  <div class="subhead">04 易错辨析 &amp; 自测</div>
+  <ul class="pitfalls">
+    <li><b>把反应系数乘到 E° 上：</b>E° 是强度量（同 ΔG°/n），反应乘 2 时 n 与 ΔG° 翻倍、K 变为 K²，但 <b>E° 不变</b>。</li>
+    <li><b>Nernst 方程漏写 H⁺ 或 OH⁻：</b>如 MnO₄⁻/Mn²⁺ 含 8H⁺，pH 变化会剧烈改变电极电势。</li>
+    <li><b>把原电池与电解池正负极混用：</b>阳极恒为氧化、阴极恒为还原；仅正负极名称随自发/外加电源对调。</li>
+    <li><b>混淆 E = 0 与 E° = 0：</b>电池达平衡时是实际电动势 <b>E = 0</b>（Q = K），不是 E° = 0（后者对应 K = 1）。</li>
+    <li><b>把白铁和马口铁防腐机理混同：</b>镀锌（白铁）破损仍护铁，镀锡（马口铁）破损后铁作负极加速锈蚀。</li>
+  </ul>
+
+  <details class="quiz"><summary>已知 E°(Fe³⁺/Fe²⁺) = +0.77 V，E°(Cu²⁺/Cu) = +0.34 V，求 298 K 下 2Fe³⁺ + Cu → 2Fe²⁺ + Cu²⁺ 的 E°<sub>cell</sub>、Δ<sub>r</sub>G° 及 K°。</summary><div class="answer"><b>答案：</b>阴极 Fe³⁺/Fe²⁺，阳极 Cu²⁺/Cu；E°<sub>cell</sub> = 0.77 − 0.34 = 0.43 V；n = 2，Δ<sub>r</sub>G° = −2×96485×0.43 ≈ −83.0 kJ·mol⁻¹；lg K° = 2×0.43/0.05916 ≈ 14.54，K° ≈ 3.5×10¹⁴。</div></details>
+  <details class="quiz"><summary>写出酸性介质中 MnO₄⁻ + 8H⁺ + 5e⁻ ⇌ Mn²⁺ + 4H₂O 在 298 K 下的 Nernst 方程，并说明升高 pH 对氧化能力的影响。</summary><div class="answer"><b>答案：</b>E = E° + (0.05916/5) lg([MnO₄⁻][H⁺]⁸ / [Mn²⁺])。升高 pH 即 [H⁺] 减小，电极电势 E 明显降低，MnO₄⁻ 氧化性减弱。</div></details>
+  <details class="quiz"><summary>已知 Cu²⁺—(+0.153 V)—Cu⁺—(+0.521 V)—Cu，判断 Cu⁺ 能否歧化并计算 E°(Cu²⁺/Cu)。</summary><div class="answer"><b>答案：</b>E°(右) = +0.521 V &gt; E°(左) = +0.153 V，故 Cu⁺ 自发歧化（E°<sub>歧化</sub> = 0.521 − 0.153 = +0.368 V）。跨步电势 E°(Cu²⁺/Cu) = (1×0.153 + 1×0.521)/2 = +0.337 V。</div></details>
+</section>
+
+<section class="chapter appendix" id="appendix">
+  <div class="chapter-head">
+    <div class="chapter-num">A</div>
+    <div>
+      <div class="chapter-kicker">APPENDIX</div>
+      <h2>公式速查 · 考前核对 · 跨章自测</h2>
+      <p class="chapter-lead">第 1–11 章核心公式总表、常见失分项核对与跨章综合自测。</p>
+    </div>
+  </div>
+
+  <div class="subhead" id="formula-sheet">公式速查总表 <span class="hint">常数值与单位对照</span></div>
+  <div class="callout"><b>常用常数：</b>R = 8.314 J·mol⁻¹·K⁻¹ = 0.08314 L·bar·mol⁻¹·K⁻¹；F = 96485 C·mol⁻¹；h = 6.626×10⁻³⁴ J·s；N<sub>A</sub> = 6.022×10²³ mol⁻¹；298.15 K 下 (RT ln 10)/F ≈ 0.05916 V。</div>
+
+  <table class="formula-table">
+    <thead><tr><th>模块 · 主题</th><th>公式</th><th>条件 / 注意</th></tr></thead>
+    <tbody>
+      <tr><td>1 · 量子 / 能级</td><td><span class="formula">λ = h/(mv)</span>；<span class="formula">Δx·Δp ≥ h/(4π)</span>；<span class="formula">E<sub>n</sub> = −13.6 Z²/n² eV</span></td><td>n 层最多 <span class="formula">2n²</span>；亚层 <span class="formula">2(2l+1)</span></td></tr>
+      <tr><td>2 · MO 键级</td><td><span class="formula">BO = (N<sub>b</sub> − N<sub>a</sub>)/2</span></td><td>B₂/C₂/N₂：<span class="formula">π<sub>2p</sub> &lt; σ<sub>2p</sub></span>；O₂/F₂ 反之</td></tr>
+      <tr><td>3 · 晶胞密度</td><td><span class="formula">ρ = Z·M/(N<sub>A</sub>·a³)</span></td><td>Z：FCC=4, BCC=2, SC=1；<span class="formula">1 pm = 10⁻¹⁰ cm</span></td></tr>
+      <tr><td>4 · 配位与 CFSE</td><td><span class="formula">μ = √[n(n+2)] BM</span>；<span class="formula">CFSE(O<sub>h</sub>) = (−0.4n<sub>t2g</sub> + 0.6n<sub>eg</sub>)Δ<sub>o</sub></span></td><td>n 为未成对电子数；<span class="formula">Δ<sub>t</sub> ≈ (4/9)Δ<sub>o</sub></span></td></tr>
+      <tr><td>5 · 气体与速率</td><td><span class="formula">pV = nRT</span>；<span class="formula">p<sub>i</sub> = x<sub>i</sub>p<sub>总</sub></span>；<span class="formula">v<sub>rms</sub> = √(3RT/M)</span>；<span class="formula">(p+an²/V²)(V−nb)=nRT</span></td><td>算 <span class="formula">v<sub>rms</sub></span> 时 M 须用 kg·mol⁻¹</td></tr>
+      <tr><td>6 · 热力学第一定律</td><td><span class="formula">ΔU = Q + W</span>；<span class="formula">W = −p<sub>外</sub>ΔV</span>；可逆 <span class="formula">W = −nRT ln(V₂/V₁)</span>；<span class="formula">ΔH = ΔU + Δn<sub>g</sub>RT</span></td><td>Q<sub>V</sub>=ΔU，Q<sub>p</sub>=ΔH；Δn<sub>g</sub> 仅数气体</td></tr>
+      <tr><td>6 · 反应热与自由能</td><td><span class="formula">Δ<sub>r</sub>H° = ΣνΔ<sub>f</sub>H°(产物)−ΣνΔ<sub>f</sub>H°(反应物) = ΣνΔ<sub>c</sub>H°(反应物)−ΣνΔ<sub>c</sub>H°(产物)</span><br><span class="formula">ΔG = ΔH − TΔS</span>；<span class="formula">Δ<sub>r</sub>G° = −RT ln K°</span></td><td>燃烧焓方向与生成焓相反；ΔS 单位常为 J</td></tr>
+      <tr><td>7 · 反应动力学</td><td>0 级 <span class="formula">c=c₀−kt</span>（t<sub>1/2</sub>=c₀/2k）；1 级 <span class="formula">ln(c/c₀)=−kt</span>（ln2/k）；2 级 <span class="formula">1/c−1/c₀=kt</span>（1/kc₀）<br><span class="formula">ln(k₂/k₁) = (E<sub>a</sub>/R)(1/T₁ − 1/T₂)</span></td><td>E<sub>a</sub> 用 J·mol⁻¹；ln k 对 1/T 斜率 −E<sub>a</sub>/R</td></tr>
+      <tr><td>8 · 化学平衡</td><td><span class="formula">K<sub>p</sub> = K<sub>c</sub>(RT)<sup>Δn<sub>g</sub></sup></span>；<span class="formula">Δ<sub>r</sub>G = RT ln(Q/K°)</span><br><span class="formula">ln(K₂/K₁) = −(Δ<sub>r</sub>H°/R)(1/T₂ − 1/T₁)</span></td><td>纯固/纯液/溶剂不入 K；K° 无量纲</td></tr>
+      <tr><td>9 · 酸碱与配位</td><td>25 ℃ <span class="formula">pH+pOH=14</span>；<span class="formula">K<sub>a</sub>·K<sub>b</sub>=K<sub>w</sub></span>；弱酸 <span class="formula">[H⁺]≈√(K<sub>a</sub>c)</span><br>缓冲 <span class="formula">pH = pK<sub>a</sub> + lg(c<sub>b</sub>/c<sub>a</sub>)</span>；两性 <span class="formula">pH≈½(pK<sub>a1</sub>+pK<sub>a2</sub>)</span>；<span class="formula">K<sub>f</sub>′=K<sub>f</sub>α<sub>Y</sub></span></td><td>近似条件 <span class="formula">c/K ≥ 400</span>；水解 <span class="formula">K<sub>h</sub>=K<sub>w</sub>/K</span></td></tr>
+      <tr><td>10 · 沉淀溶解</td><td><span class="formula">s = [K<sub>sp</sub>/(m<sup>m</sup>n<sup>n</sup>)]<sup>1/(m+n)</sup></span>（AB: √K<sub>sp</sub>；A₂B/AB₂: (K<sub>sp</sub>/4)<sup>1/3</sup>）<br>同型转化 <span class="formula">K = K<sub>sp</sub>(原)/K<sub>sp</sub>(新)</span></td><td>异型必须换算为 s 再比较溶解度</td></tr>
+      <tr><td>11 · 电化学</td><td><span class="formula">E<sub>cell</sub> = E<sub>阴</sub> − E<sub>阳</sub></span>；<span class="formula">ΔG = −nFE</span>；<span class="formula">E° = (0.05916/n)lg K°</span><br><span class="formula">E = E° − (0.05916/n)lg Q</span>；跨步 <span class="formula">E° = (Σn<sub>i</sub>E<sub>i</sub>°)/Σn<sub>i</sub></span>；<span class="formula">m = MIt/(zF)</span></td><td>Q 含 H⁺/OH⁻；E°(右)&gt;E°(左) 则歧化</td></tr>
+    </tbody>
+  </table>
+
+  <div class="subhead" id="pitfall-sheet">考前速核清单 <span class="hint">各章核心失分点</span></div>
+  <table class="mini-table">
+    <thead><tr><th>章节</th><th>核心口诀与失分红线</th></tr></thead>
+    <tbody>
+      <tr><td>01 原子结构</td><td>先填 4s 再填 3d，形成离子<b>先失 4s</b>（Fe³⁺ 为 3d⁵，Cu²⁺ 为 3d⁹）；Be&gt;B、N&gt;O 用具体亚层全/半满解释。</td></tr>
+      <tr><td>02 分子结构</td><td>VSEPR 先算孤对再定杂化；孤对压缩键角；B₂/C₂/N₂ 的 π<sub>2p</sub> &lt; σ<sub>2p</sub>；有极性键若几何对称则 μ=0。</td></tr>
+      <tr><td>03 固体结构</td><td>分子晶体熔化只断分子间力；比晶格能先看电荷再看半径；密度公式中 a 化为 cm（10⁻¹⁰）且 Z 用化学式单位数。</td></tr>
+      <tr><td>04 配位化学</td><td>en 双齿、EDTA 六齿（算配位原子数）；μ 用未成对电子 n；d⁴–d⁷ 须看配体场强；d⁰ 的 MnO₄⁻ 为电荷迁移显色。</td></tr>
+      <tr><td>05 气体</td><td>T 必用 K；22.4 L 限标况；排水集气先减饱和水蒸气压；算 v<sub>rms</sub> 时 M 用 kg·mol⁻¹；T<sub>c</sub> 以上不可加压液化。</td></tr>
+      <tr><td>06 热力学</td><td>ΔH=ΔU+Δn<sub>g</sub>RT 只数气体；燃烧焓“反应物减产物”；稳定单质 S° ≠ 0；ΔG=0 为平衡，ΔG°&lt;0 仅管标准态。</td></tr>
+      <tr><td>07 动力学</td><td>总反应系数≠级数；k 与浓度无关，受 T、催化剂、溶剂影响；催化剂不改 ΔH、ΔG、K；ln k 对 1/T 作图斜率 −E<sub>a</sub>/R。</td></tr>
+      <tr><td>08 化学平衡</td><td>K 只随 T 变；纯固/纯液不写且增减不移平衡；恒容充惰气不移，恒压充惰气向气体分子数多的一侧移。</td></tr>
+      <tr><td>09 酸碱配位</td><td>25 ℃ 才用 pH+pOH=14；K<sub>a</sub>·K<sub>b</sub>=K<sub>w</sub> 限共轭对；稀释弱酸/盐均趋近 pH 7；AgCl 溶于氨水 K<sub>sp</sub> 不变。</td></tr>
+      <tr><td>10 沉淀溶解</td><td>K<sub>sp</sub> 大不代表 s 大（先看 m:n）；混合先算稀释后 Q；强酸根盐不溶于酸；不同计量比转化需按系数取幂。</td></tr>
+      <tr><td>11 电化学</td><td>E° 为强度量不随系数翻倍；Nernst 勿漏 H⁺；原电池负氧正还，电解池正氧负还；白铁破损护铁，马口铁加速锈。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="subhead" id="self-test">跨章综合自测 <span class="hint">多章节综合联动</span></div>
+
+  <details class="quiz"><summary>【结构 + 气体 + 晶体】解释为何同温常压下 NH₃ 为易液化气体（T<sub>c</sub>=405.5 K），而 N₂（T<sub>c</sub>=126.2 K）难液化且分子晶体 N₂ 熔点极低。</summary><div class="answer"><b>答案：</b>NH₃ 为三角锥形极性分子（AX₃E, sp³）且分子间能形成强氢键，分子间作用力强，临界温度 T<sub>c</sub> 高、易液化；N₂ 为非极性双原子分子（键级 3），分子间仅存在弱色散力，故 T<sub>c</sub> 很低且固态 N₂（分子晶体）熔点极低。</div></details>
+
+  <details class="quiz"><summary>【热力学 + 平衡 + 动力学】合成氨 N₂(g)+3H₂(g)⇌2NH₃(g) 的 Δ<sub>r</sub>H° = −92.2 kJ·mol⁻¹，工业上为何采用 400–500 ℃、高压并加铁催化剂，而不采用室温？</summary><div class="answer"><b>答案：</b>该反应放热且气体分子数减少（4→2）：低温有利于 K° 增大、平衡正向移动，高压有利于平衡正向移动（K° 不变）；但 N≡N 键能极高导致活化能 E<sub>a</sub> 大，室温下反应速率极慢（动力学受阻），故需升温至 400–500 ℃ 并加催化剂降低 E<sub>a</sub> 兼顾速率与收率。</div></details>
+
+  <details class="quiz"><summary>【热力学 + 电化学 + 平衡】298 K 下已知 Δ<sub>r</sub>G° = −108.0 kJ·mol⁻¹ 对应某 2 电子转移电池反应，求标准电动势 E°<sub>cell</sub> 与平衡常数 K°。</summary><div class="answer"><b>答案：</b>E°<sub>cell</sub> = −Δ<sub>r</sub>G°/(nF) = 108000 / (2×96485) ≈ +0.5597 V；lg K° = nE°<sub>cell</sub>/0.05916 = 2×0.5597/0.05916 ≈ 18.92，故 K° ≈ 8.3×10¹⁸。</div></details>
+
+  <details class="quiz"><summary>【沉淀 + 配位 + 酸碱】向 AgCl 悬浊液中加入过量氨水使沉淀溶解后，再滴加过量稀 HNO₃，会有何现象？用多重平衡解释。</summary><div class="answer"><b>答案：</b>先溶解，加 HNO₃ 后重新析出白色 AgCl 沉淀。溶解依靠 AgCl + 2NH₃ ⇌ [Ag(NH₃)₂]⁺ + Cl⁻（K = K<sub>sp</sub>·K<sub>f</sub> ≈ 3.1×10⁻³）；滴加 HNO₃ 后 H⁺ 与 NH₃ 结合成 NH₄⁺，游离 [NH₃] 骤降导致配位平衡左移释放出 Ag⁺，使 [Ag⁺][Cl⁻] &gt; K<sub>sp</sub>(AgCl) 重新沉淀。</div></details>
+
+  <details class="quiz"><summary>【配位 + 电化学】已知 E°(Co³⁺/Co²⁺) = +1.81 V（水中），而加入过量 NH₃ 生成 [Co(NH₃)₆]³⁺/[Co(NH₃)₆]²⁺ 后，电对电势大幅降至 +0.10 V，说明原因。</summary><div class="answer"><b>答案：</b>Co³⁺（d⁶）在强场 NH₃ 中呈低自旋 t₂g⁶ 构型（CFSE 大、电荷高、半径小），其生成常数 K<sub>f</sub>([Co(NH₃)₆]³⁺) 远大于 Co²⁺ 配合物；由 Nernst 方程，[Co³⁺] 游离浓度被压低的程度远大于 [Co²⁺]，从而使氧化型得电子能力大幅削弱，E° 显著下降（因此空气中 O₂ 即可将 Co(II) 氨合物氧化为 Co(III)）。</div></details>
+
+  <details class="quiz"><summary>【晶体 + 离子极化】NaCl、AgCl、CuCl 三者晶格能相近或递增，但水中溶解度 AgCl、CuCl 远低于 NaCl，且 AgCl 熔点（455 ℃）远低于 NaCl（801 ℃），解释原因。</summary><div class="answer"><b>答案：</b>Na⁺ 为 8 电子构型，极化力弱，NaCl 为典型离子晶体（高熔点、易溶）；Ag⁺、Cu⁺ 为 18 电子构型，对 Cl⁻ 极化力极强，显著增加化学键的共价成分，破坏了水合放能对晶格能的补偿，导致熔点大幅降低且难溶于水。</div></details>
+
+  <details class="quiz"><summary>【动力学 + 平衡】对可逆基元反应 A ⇌ B，已知正反应活化能 E<sub>a,正</sub> = 45 kJ·mol⁻¹，Δ<sub>r</sub>H = −25 kJ·mol⁻¹，求逆反应活化能 E<sub>a,逆</sub> 及升温对 K 的影响。</summary><div class="answer"><b>答案：</b>基元反应 Δ<sub>r</sub>H ≈ E<sub>a,正</sub> − E<sub>a,逆</sub>，故 E<sub>a,逆</sub> = 45 − (−25) = 70 kJ·mol⁻¹。因正反应放热（Δ<sub>r</sub>H &lt; 0），E<sub>a,逆</sub> &gt; E<sub>a,正</sub>，升温使 k<sub>逆</sub> 增大的倍数大于 k<sub>正</sub>，平衡逆向移动，K 减小。</div></details>
+
+  <details class="quiz"><summary>【电化学 + 酸碱】298 K 时测定某含醌-氢醌指示电极的电池电动势，若溶液 pH 从 2.0 升至 5.0（其余条件不变，电极反应 Q + 2H⁺ + 2e⁻ ⇌ H₂Q），电极电势变化多少？</summary><div class="answer"><b>答案：</b>由 Nernst 方程 E = E° + (0.05916/2) lg([Q][H⁺]²/[H₂Q]) = 常数 − 0.05916 pH。pH 升高 3.0 个单位，电极电势降低 3.0×0.05916 ≈ 0.177 V。</div></details>
+</section>
+
+
+    <div class="to-top no-print" id="toTop" title="回到顶部">↑</div>
+    <footer class="footer">
+      按科学出版社《无机化学（第三版）》第 1–11 章整理 · 符号约定以课堂/教材为准
+    </footer>
+  </div>
+</main>
+
+<script>
+(function(){
+  const KEY = 'inorg-guide-progress-v1';
+  const checks = Array.from(document.querySelectorAll('.chapter-check'));
+  const fill = document.getElementById('progressFill');
+  const text = document.getElementById('progressText');
+  const navLinks = Array.from(document.querySelectorAll('.chapter-nav a'));
+
+  function readProgress(){
+    try { return JSON.parse(localStorage.getItem(KEY) || '[]'); }
+    catch(e){ return []; }
+  }
+  function writeProgress(arr){
+    try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch(e){}
+  }
+  function updateProgress(){
+    const done = checks.filter(c => c.checked).length;
+    if(fill) fill.style.width = (done / checks.length * 100) + '%';
+    if(text) text.textContent = done + ' / ' + checks.length;
+  }
+  const saved = readProgress();
+  checks.forEach(c => {
+    c.checked = saved.includes(c.dataset.chapter);
+    c.addEventListener('change', () => {
+      const arr = checks.filter(x => x.checked).map(x => x.dataset.chapter);
+      writeProgress(arr);
+      updateProgress();
+    });
+    c.addEventListener('click', e => e.stopPropagation());
+  });
+  updateProgress();
+
+  // active nav
+  const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if('IntersectionObserver' in window && sections.length){
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if(en.isIntersecting){
+          navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+        }
+      });
+    }, {rootMargin:'-18% 0px -70% 0px', threshold:0});
+    sections.forEach(s => obs.observe(s));
+  }
+
+  // details toggle
+  const toggleBtn = document.getElementById('toggleAnswersBtn');
+  if(toggleBtn){
+    toggleBtn.addEventListener('click', () => {
+      const all = Array.from(document.querySelectorAll('details.quiz'));
+      const open = toggleBtn.dataset.answers !== 'open';
+      all.forEach(d => d.open = open);
+      toggleBtn.dataset.answers = open ? 'open' : 'closed';
+      toggleBtn.textContent = open ? '收起全部答案' : '展开全部答案';
+    });
+  }
+
+  // theme
+  const themeBtn = document.getElementById('themeBtn');
+  const topThemeBtn = document.getElementById('topThemeBtn');
+  function setTheme(t){
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('inorg-guide-theme', t); } catch(e){}
+    if(themeBtn) themeBtn.textContent = t === 'dark' ? '切换浅色' : '切换深色';
+  }
+  let theme = 'light';
+  try { theme = localStorage.getItem('inorg-guide-theme') || 'light'; } catch(e){}
+  setTheme(theme);
+  if(themeBtn) themeBtn.addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+  if(topThemeBtn) topThemeBtn.addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+  // print
+  function printGuide(){
+    document.querySelectorAll('details.quiz').forEach(d => d.open = true);
+    window.print();
+  }
+  const printBtn = document.getElementById('printBtn');
+  const topPrintBtn = document.getElementById('topPrintBtn');
+  if(printBtn) printBtn.addEventListener('click', printGuide);
+  if(topPrintBtn) topPrintBtn.addEventListener('click', printGuide);
+
+  // random quiz
+  const randomBtn = document.getElementById('randomQuizBtn');
+  if(randomBtn){
+    randomBtn.addEventListener('click', () => {
+      const all = Array.from(document.querySelectorAll('.chapter:not(.hidden-by-search) details.quiz'));
+      if(!all.length) return;
+      const pick = all[Math.floor(Math.random() * all.length)];
+      document.querySelectorAll('details.quiz').forEach(d => { if(d !== pick) d.open = false; });
+      pick.open = true;
+      pick.scrollIntoView({behavior:'smooth', block:'center'});
+      pick.animate([{boxShadow:'0 0 0 0 rgba(20,99,93,.4)'},{boxShadow:'0 0 0 8px rgba(20,99,93,0)'}], {duration:750, easing:'ease-out'});
+    });
+  }
+
+  // reset
+  const resetBtn = document.getElementById('resetBtn');
+  if(resetBtn){
+    resetBtn.addEventListener('click', () => {
+      if(!confirm('确定清空全部章节进度吗？')) return;
+      checks.forEach(c => c.checked = false);
+      writeProgress([]);
+      updateProgress();
+    });
+  }
+
+  // back to top
+  const toTop = document.getElementById('toTop');
+  if(toTop) toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  // mobile chapter select
+  const sel = document.getElementById('mobileChapterSelect');
+  if(sel) sel.addEventListener('change', () => {
+    const el = document.querySelector(sel.value);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  // chapter search filter
+  const searchInput = document.getElementById('searchInput');
+  const searchCount = document.getElementById('searchCount');
+  const clearBtn = document.getElementById('clearSearchBtn');
+  const chapters = Array.from(document.querySelectorAll('section.chapter'));
+  function applyFilter(){
+    const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    if(clearBtn) clearBtn.classList.toggle('show', q.length > 0);
+    if(!q){
+      chapters.forEach(ch => ch.classList.remove('hidden-by-search'));
+      if(searchCount) searchCount.textContent = '';
+      return;
+    }
+    let matched = 0;
+    chapters.forEach(ch => {
+      const hit = ch.textContent.toLowerCase().includes(q);
+      ch.classList.toggle('hidden-by-search', !hit);
+      if(hit) matched++;
+    });
+    if(searchCount) searchCount.textContent = matched + ' / ' + chapters.length;
+  }
+  if(searchInput) searchInput.addEventListener('input', applyFilter);
+  if(clearBtn) clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    applyFilter();
+    searchInput.focus();
+  });
+})();
+</script>
+</body>
+</html>
